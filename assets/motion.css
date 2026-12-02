@@ -1,0 +1,105 @@
+/* Chantio — couche motion design
+   Principes (Emil Kowalski, Vercel web guidelines) :
+   - ease-out fort pour ce qui entre, jamais ease-in ; moins de 300 ms sauf fenêtres
+   - uniquement transform / opacity / clip-path ; rien ne part de scale(0)
+   - pas d'animation sur les actions répétées au clavier (recherche, filtres)
+   - survols réservés aux souris ; mouvement réduit = simples fondus */
+:root{
+  --m-out:cubic-bezier(.23,1,.32,1);
+  --m-inout:cubic-bezier(.77,0,.175,1);
+  --m-drawer:cubic-bezier(.32,.72,0,1);
+  --m-step:45ms;
+}
+
+/* ---------- 1. Changement d'onglet : la page se pose, ses blocs arrivent en cascade ---------- */
+.view{animation:m-fade .2s var(--m-out)}
+.view.is-entering :is(.page-head,.back,.banner,.chips,.box:not(.figures>.box),.figures,.welcome>div,.welcome li,.day,input[type=search]),
+.view.is-entering .rows>*:nth-child(-n+8){
+  animation:m-rise .42s var(--m-out) both;
+  animation-delay:calc(var(--i,0) * var(--m-step));
+}
+.view.is-entering .figures>.box>:not(.cap){animation:m-rise .4s var(--m-out) both;animation-delay:calc(90ms + var(--i,0) * 55ms)}
+
+/* ---------- 2. Onglets : l'onglet actif « remonte » comme un intercalaire ---------- */
+.tabs a{transition:color .15s ease,background-color .15s ease}
+.tabs a[aria-current=page]{animation:m-tab .26s var(--m-out)}
+@keyframes m-tab{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+
+/* ---------- 3. Pression : tout ce qui se clique répond au doigt ---------- */
+.btn,.chip,.fab,.visit,.sugg button,button.row{transition-property:background-color,color,border-color,box-shadow,transform;transition-duration:.15s,.15s,.15s,.15s,.16s;transition-timing-function:ease,ease,ease,ease,var(--m-out)}
+.btn:active:not(:disabled),.chip:active,.sugg button:active,.visit:active{transform:scale(.97)}
+.fab:active{transform:scale(.94)}
+button.row:active{transform:scale(.995)}
+
+/* ---------- 4. Survol (souris uniquement) ---------- */
+@media (hover:hover) and (pointer:fine){
+  .btn.pri:not(:disabled):hover{box-shadow:0 8px 18px -6px #1f4fd18c}
+  .btn.pri:not(:disabled):hover{transform:translateY(-1px)}
+  .btn.pri:not(:disabled):active{transform:translateY(0) scale(.97);box-shadow:0 1px 2px #1f4fd14d}
+  .visit:hover{transform:translateX(2px)}
+  .chip:hover .n{opacity:1}
+  .fab:hover{transform:translateY(-3px)}
+  .row-main b,.row-title{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .25s var(--m-out)}
+  button.row:hover .row-main b,a.row:hover .row-main b,button.row:hover .row-title,a.row:hover .row-title{background-size:100% 1.5px}
+}
+
+/* ---------- 5. Fenêtres : centrées, elles grandissent légèrement depuis le centre ---------- */
+.overlay{animation:m-fade .2s var(--m-out)}
+.dialog{animation:m-pop .26s var(--m-out)}
+@keyframes m-pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
+
+/* ---------- 6. Assistant IA : il sort du bouton IA (coin bas droit) ---------- */
+.assistant{transform-origin:calc(100% - 26px) calc(100% + 58px);animation:m-sprout .28s var(--m-drawer)}
+@keyframes m-sprout{from{opacity:0;transform:scale(.9)}}
+.msg{animation:m-rise .24s var(--m-out) both}
+.msg.user{transform-origin:100% 100%}
+.sugg button{animation:m-rise .3s var(--m-out) both;animation-delay:calc(var(--i,0) * 35ms)}
+
+/* ---------- 7. Toast : monte du bas, sans sauter de côté ---------- */
+.toast{animation:m-toast .4s var(--m-drawer)}
+@keyframes m-toast{from{opacity:0;transform:translate(-50%,calc(100% + 24px))}}
+
+/* ---------- 8. Devis & factures : la feuille glisse sur le bureau ---------- */
+.view.is-entering .paper{animation:m-sheet .5s var(--m-drawer) .06s both}
+@keyframes m-sheet{from{opacity:0;transform:translateY(24px) rotate(-.4deg);box-shadow:0 0 0 #0000}}
+.view.is-entering .paper tbody tr{animation:m-rise .32s var(--m-out) both;animation-delay:calc(220ms + var(--i,0) * 35ms)}
+.view.is-entering .sign{animation:m-fade .4s ease .45s both}
+
+/* ---------- 9. Accueil (vu une fois) : le titre se dévoile ligne par ligne ---------- */
+.view.is-entering .welcome h1{animation:m-reveal .6s var(--m-inout) .08s both}
+@keyframes m-reveal{from{clip-path:inset(0 0 100% 0);transform:translateY(14px)}to{clip-path:inset(0 0 -10% 0)}}
+.view.is-entering .welcome li:before{animation:m-num .5s var(--m-out) both;animation-delay:calc(200ms + var(--i,0) * 70ms)}
+@keyframes m-num{from{opacity:0;transform:scale(.8)}}
+
+/* ---------- 10. Barres d'avancement : elles se remplissent après l'arrivée du bloc ---------- */
+.view.is-entering .meter i{animation-delay:.25s}
+
+/* ---------- 11. Planning : aujourd'hui est marqué au feutre ---------- */
+.view.is-entering .day.today>h3{animation:m-today .5s var(--m-out) .2s both}
+@keyframes m-today{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+
+/* ---------- 12. Formulaires : le champ actif se signale ---------- */
+input,select,textarea{transition:border-color .15s ease,outline-color .15s ease}
+.task input[type=checkbox]:checked,.check input[type=checkbox]:checked{animation:m-tick .22s var(--m-out)}
+@keyframes m-tick{50%{transform:scale(.86)}}
+
+/* ---------- utilitaires ---------- */
+@keyframes m-fade{from{opacity:0}}
+@keyframes m-rise{from{opacity:0;transform:translateY(10px)}}
+
+/* Mouvement réduit : on garde des fondus courts, sans déplacement */
+@media (prefers-reduced-motion:reduce){
+  .view.is-entering *,.dialog,.assistant,.toast,.msg,.paper{animation-name:m-fade!important;animation-duration:.15s!important;animation-delay:0s!important}
+  .btn:active,.chip:active,.fab:active,.visit:active{transform:none!important}
+}
+
+/* ---------- Accueil : fond holographique (maison 3D filaire) ---------- */
+.holo-bg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .5s var(--m-out);
+  background:radial-gradient(900px 600px at 72% 70%,#0f3a6b 0%,transparent 70%),
+             linear-gradient(#5fd4ff0d 1px,transparent 1px) 0 0/32px 32px,
+             linear-gradient(90deg,#5fd4ff0d 1px,transparent 1px) 0 0/32px 32px,
+             linear-gradient(180deg,#081329,#06101f)}
+.holo-bg.on{opacity:1}
+.holo-bg canvas{position:absolute;inset:0;width:100%;height:100%}
+.has-holo main{position:relative;z-index:1}
+.has-holo .welcome{box-shadow:0 30px 80px -20px #000a,0 0 0 1px #ffffff14}

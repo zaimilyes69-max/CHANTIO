@@ -1,0 +1,6 @@
+{
+  "name": "chantio",
+  "private": true,
+  "description": "Chantio — gestion de chantier pour artisans du BTP (site statique + assistant IA)",
+  "engines": { "node": ">=20" }
+}

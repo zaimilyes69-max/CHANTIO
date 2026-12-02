@@ -1,0 +1,33 @@
+# Chantio
+
+Gestion de chantier pour artisans du BTP : clients, chantiers, devis, factures (avec facturation électronique), planning, abonnement et compte utilisateur.
+
+Site en ligne : https://chantio-ivory.vercel.app
+
+## Comment c'est organisé
+
+| Fichier | Rôle |
+|---|---|
+| `index.html` | Page d'entrée, charge tous les scripts |
+| `assets/app-7.js` | L'application (compilée) |
+| `assets/theme.css` | Design (couleurs, mobile, barre du bas) |
+| `assets/motion.css`, `assets/motion.js` | Animations |
+| `assets/holo.js` | Maison holographique de l'écran d'accueil |
+| `assets/billing.js` | Onglet Abonnement (formules, moyens de paiement) |
+| `assets/einvoice.js` | Facturation électronique (Factur-X, statuts) |
+| `assets/auth.js` | Onglet Mon compte (connexion / inscription via Clerk) |
+| `api/assistant.js` | Assistant IA (appelle l'API Anthropic côté serveur) |
+| `api/config.js` | Donne au navigateur la clé publique Clerk |
+
+## Modifier le site
+
+1. Modifiez les fichiers (directement sur GitHub avec le crayon ✏️, ou sur votre ordinateur).
+2. Enregistrez (« Commit changes »).
+3. Vercel met le site en ligne automatiquement en 1 minute environ.
+
+## Réglages côté Vercel (déjà faits, ne pas mettre dans le code)
+
+- `ANTHROPIC_API_KEY` : clé de l'assistant IA (secrète).
+- `CLERK_PUBLISHABLE_KEY` : clé publique Clerk pour les comptes.
+
+Ne mettez jamais de clé secrète (`sk-…`) dans les fichiers du dépôt.
