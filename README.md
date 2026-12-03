@@ -28,6 +28,6 @@ Site en ligne : https://chantio-ivory.vercel.app
 ## Réglages côté Vercel (déjà faits, ne pas mettre dans le code)
 
 - `ANTHROPIC_API_KEY` : clé de l'assistant IA (secrète).
-- `CLERK_PUBLISHABLE_KEY` : clé publique Clerk pour les comptes.
+- `CLERK_PUBLISHABLE_KEY` : clé publique Clerk pour les comptes. Elle n'est plus utilisée : la clé est maintenant écrite dans `index.html` (`window.CHANTIO_CONFIG`), qui passe en priorité.
 
 Ne mettez jamais de clé secrète (`sk-…`) dans les fichiers du dépôt.
