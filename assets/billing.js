@@ -5,7 +5,7 @@
      le virement, votre IBAN. Un moyen sans lien/IBAN s'affiche comme « bientôt disponible ». */
 const PAY={
   // Liens Stripe en MODE TEST du compte Stripe de Jabir (prix TTC, TVA 20 % incluse).
-  // Essai gratuit de 2 jours : à activer sur chacun de ces liens dans Stripe (« Inclure un essai gratuit »).
+  // Essai gratuit de 2 jours : activé sur chacun de ces liens dans le Stripe de Jabir (« Inclure un essai gratuit »).
   // À remplacer par les liens du mode réel avant le lancement.
   links:{
     solo:   {mois:'https://buy.stripe.com/test_6oU6oJ0r49jFblGcDHeIw06', an:'https://buy.stripe.com/test_4gMbJ3flYeDZ9dyfPTeIw07'},
