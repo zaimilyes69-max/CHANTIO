@@ -4,10 +4,11 @@
    ▼ À REMPLIR : collez ici vos liens de paiement Stripe (Payment Links) et, si vous acceptez
      le virement, votre IBAN. Un moyen sans lien/IBAN s'affiche comme « bientôt disponible ». */
 const PAY={
+  // Liens Stripe en MODE TEST (prix TTC, TVA 20 % incluse). À remplacer par les liens du mode réel avant le lancement.
   links:{
-    solo:   {mois:'', an:''},
-    equipe: {mois:'', an:''},
-    pro:    {mois:'', an:''}
+    solo:   {mois:'https://buy.stripe.com/test_6oU6oJ0r49jFblGcDHeIw06', an:'https://buy.stripe.com/test_4gMbJ3flYeDZ9dyfPTeIw07'},
+    equipe: {mois:'https://buy.stripe.com/test_dRmdRb3Dg8fBcpK9rveIw08', an:'https://buy.stripe.com/test_3cI28t8XAdzV3TeavzeIw09'},
+    pro:    {mois:'https://buy.stripe.com/test_aFa4gBddQanJgG00UZeIw0a', an:'https://buy.stripe.com/test_eVq7sN1v8fI361m337eIw0b'}
   },
   iban:'', bic:'', titulaire:''
 };
@@ -33,6 +34,18 @@ const PAY={
   const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const linkFor=(p,c)=>(PAY.links[p]||{})[c]||'';
   const safe=u=>/^https:\/\//.test(u)?u:'';
+  // Rattache le paiement au compte connecté : e-mail pré-rempli et identifiant Clerk transmis à Stripe
+  const withCustomer=u=>{
+    if(!u)return u;
+    try{
+      const usr=window.Clerk&&window.Clerk.user;if(!usr)return u;
+      const q=new URL(u);
+      const mail=usr.primaryEmailAddress&&usr.primaryEmailAddress.emailAddress;
+      if(mail)q.searchParams.set('prefilled_email',mail);
+      if(usr.id)q.searchParams.set('client_reference_id',usr.id.replace(/[^\w-]/g,'_'));
+      return q.toString();
+    }catch{return u}
+  };
   const available=id=>id==='virement'?!!PAY.iban:PLANS.some(p=>linkFor(p.id,'mois')||linkFor(p.id,'an'));
 
   function render(el){
@@ -67,7 +80,7 @@ const PAY={
     const ret=document.activeElement;
     const draw=()=>{
       const ht=price(p),tva=Math.round(ht*20)/100,ttc=ht+tva;
-      const link=safe(linkFor(p.id,cycle));
+      const link=withCustomer(safe(linkFor(p.id,cycle)));
       const ref=`CHANTIO-${p.id.toUpperCase()}-${new Date().toISOString().slice(0,10).replace(/-/g,'')}`;
       let action;
       if(method==='virement'){
