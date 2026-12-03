@@ -421,3 +421,26 @@ button,a,select,input,label{-webkit-tap-highlight-color:transparent}
 .auth-me p{margin:2px 0 0}
 .auth-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
 @media (width<=760px){.auth-box{padding:16px}.auth-grid{grid-template-columns:1fr}.auth-tabs{display:flex}.auth-tabs>*{flex:1;justify-content:center}.auth-actions{margin-left:0;width:100%}.auth-actions .btn{flex:1;justify-content:center}}
+
+/* ---------- Paiement en ligne des factures (assets/payments.js) ---------- */
+.pay-doc:empty{display:none}
+.pay-card{margin-top:14px;display:flex;flex-direction:column;gap:12px}
+.pay-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px 16px;flex-wrap:wrap}
+.pay-head>div:first-child{flex:1 1 260px}
+.pay-head .tag+.tag{margin-left:6px}
+.pay-steps{margin:0;padding-left:20px;color:var(--ink-2);display:grid;gap:4px}
+.pay-sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 14px;border-radius:12px;background:var(--blue-wash)}
+.pay-sum b{font-size:1.15rem}
+.pay-act{display:flex;flex-wrap:wrap;gap:8px}
+.pay-act .btn svg{margin-right:6px;vertical-align:-3px}
+.pay-card .field input[readonly]{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem}
+.pay-msg{margin:0;padding:10px 12px;border-radius:10px;background:var(--green-wash);color:var(--green)}
+.pay-msg.bad{background:var(--amber-wash);color:var(--amber)}
+.pay-paid{display:flex;gap:8px;align-items:flex-start;margin:0;padding:10px 12px;border-radius:10px;background:var(--green-wash);color:var(--green)}
+.pay-more summary{cursor:pointer}
+.pay-more[open]{display:grid;gap:8px}
+
+/* ---------- Abonnement actif (assets/billing.js) ---------- */
+.bill-active{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding:12px 14px;border-radius:12px;background:var(--green-wash);color:var(--green)}
+.bill-active>div{flex:1 1 200px;display:flex;flex-direction:column}
+.bill-pay svg{margin-right:6px;vertical-align:-3px}

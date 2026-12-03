@@ -14,6 +14,23 @@ const PAY={
 
 (()=>{
   const root=document.getElementById('root');if(!root)return;
+  /* Stripe Checkout : si STRIPE_SECRET_KEY est réglée sur Vercel, le paiement passe par
+     /api/stripe-subscribe (pas besoin de liens de paiement). Sinon, les liens ci-dessus servent. */
+  const ABO='chantio-abo';
+  let stripeOn=false,stripeMode=null;
+  const getAbo=()=>{try{return JSON.parse(localStorage.getItem(ABO)||'null')}catch{return null}};
+  const setAbo=v=>{try{v?localStorage.setItem(ABO,JSON.stringify(v)):localStorage.removeItem(ABO)}catch{}};
+  const post=async(body)=>{const r=await fetch('/api/stripe-subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.message||j.error||'erreur');return j};
+  const rerender=()=>{const b=document.getElementById('billing');b&&render(b)};
+  fetch('/api/stripe-connect').then(r=>r.ok?r.json():{}).then(j=>{stripeOn=!!j.enabled;stripeMode=j.mode||null}).catch(()=>{}).finally(rerender);
+  // Retour de la page de paiement Stripe
+  {const q=new URLSearchParams(location.search),sid=q.get('session_id');
+   if(q.get('abo')==='ok'&&sid){
+     q.delete('abo');q.delete('session_id');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);
+     fetch('/api/stripe-subscribe?session_id='+encodeURIComponent(sid)).then(r=>r.ok?r.json():null).then(j=>{
+       if(j&&j.active)setAbo({plan:j.plan,cycle:j.cycle,customer:j.customer,since:new Date().toISOString(),mode:stripeMode});
+     }).catch(()=>{}).finally(rerender);
+   }}
   const PLANS=[
     {id:'solo',name:'Solo',m:19,who:'Pour l’artisan qui travaille seul',feat:['1 utilisateur','Devis et factures illimités','Relances e-mail préparées','Assistant IA chantier']},
     {id:'equipe',name:'Équipe',m:49,who:'Pour une petite équipe',feat:['Jusqu’à 5 comptes','Planning partagé','Tout de l’offre Solo'],best:true},
@@ -33,10 +50,13 @@ const PAY={
   const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const linkFor=(p,c)=>(PAY.links[p]||{})[c]||'';
   const safe=u=>/^https:\/\//.test(u)?u:'';
-  const available=id=>id==='virement'?!!PAY.iban:PLANS.some(p=>linkFor(p.id,'mois')||linkFor(p.id,'an'));
+  const available=id=>id==='virement'?!!PAY.iban:stripeOn||PLANS.some(p=>linkFor(p.id,'mois')||linkFor(p.id,'an'));
 
   function render(el){
+    const abo=getAbo(),cur=abo&&PLANS.find(p=>p.id===abo.plan);
     el.innerHTML=`
+      ${cur?`<div class="bill-active" role="status">${check}<div><b>Abonnement ${cur.name} actif</b><span class="small">${abo.cycle==='an'?'Annuel':'Mensuel'} · depuis le ${new Date(abo.since).toLocaleDateString('fr-FR')}${abo.mode==='test'?' · mode test':''}</span></div>
+        ${abo.customer&&stripeOn?'<button type="button" class="btn sm" data-portal>Gérer mon abonnement</button>':''}</div>`:''}
       <div class="bill-head">
         <p class="hint">Prix hors taxes, TVA 20 % en sus.</p>
         <div class="seg" role="group" aria-label="Facturation">
@@ -80,7 +100,9 @@ const PAY={
           </div><p class="small">L’abonnement est activé à réception du virement.</p>`
           :`<p class="bill-off">Le virement n’est pas encore disponible. Choisissez un autre moyen de paiement.</p>`;
       }else{
-        action=link?`<a class="btn pri bill-pay" href="${esc(link)}" target="_blank" rel="noopener">${ico('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',18)}Payer ${eur(ttc)} TTC</a>
+        action=stripeOn?`<button type="button" class="btn pri bill-pay" data-sub>${ico('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',18)}<span>Payer ${eur(ttc)} TTC</span></button>
+          <p class="small bill-secure">Vous allez être redirigé vers une page de paiement sécurisée (Stripe). Chantio ne voit jamais vos numéros de carte.${stripeMode==='test'?' <b>Mode test</b> : carte 4242 4242 4242 4242, date future, n’importe quel code.':''}</p><p class="bill-off" data-sub-err hidden></p>`
+          :link?`<a class="btn pri bill-pay" href="${esc(link)}" target="_blank" rel="noopener">${ico('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',18)}Payer ${eur(ttc)} TTC</a>
           <p class="small bill-secure">Vous allez être redirigé vers une page de paiement sécurisée (Stripe). Chantio ne voit jamais vos numéros de carte.</p>`
           :`<p class="bill-off">Le paiement en ligne n’est pas encore ouvert pour cette formule. Revenez bientôt.</p>`;
       }
@@ -114,6 +136,11 @@ const PAY={
       if(e.target===ov||e.target.closest('[data-close]'))return close();
       const c=e.target.closest('[data-cycle]');
       if(c){cycle=c.dataset.cycle;if(method==='virement'&&cycle!=='an')method='carte';draw();const b=document.getElementById('billing');b&&render(b);return}
+      const sb=e.target.closest('[data-sub]');
+      if(sb){sb.disabled=true;sb.querySelector('span').textContent='Ouverture de Stripe…';
+        try{const j=await post({plan:p.id,cycle});location.href=j.url}
+        catch(err){sb.disabled=false;sb.querySelector('span').textContent='Réessayer';const m=ov.querySelector('[data-sub-err]');if(m){m.hidden=false;m.textContent='Le paiement n’a pas pu démarrer. Réessayez dans un instant.'}}
+        return}
       const cp=e.target.closest('[data-copy]');
       if(cp){try{await navigator.clipboard.writeText(cp.dataset.copy);cp.textContent='Coordonnées copiées'}catch{cp.textContent='Copie impossible : sélectionnez le texte'}}
     });
@@ -123,6 +150,8 @@ const PAY={
   document.addEventListener('click',e=>{
     const box=e.target.closest('#billing');if(!box)return;
     const c=e.target.closest('[data-cycle]');if(c){cycle=c.dataset.cycle;render(box);box.querySelector(`[data-cycle="${cycle}"]`)?.focus();return}
+    const pt=e.target.closest('[data-portal]');
+    if(pt){const a=getAbo();pt.disabled=true;pt.textContent='Ouverture…';post({action:'portal',customer:a.customer}).then(j=>{location.href=j.url}).catch(()=>{pt.disabled=false;pt.textContent='Espace client indisponible pour le moment'});return}
     const b=e.target.closest('[data-plan]');if(b)checkout(b.dataset.plan);
   });
   const mount=()=>{const el=document.getElementById('billing');if(el&&!el.childElementCount)render(el)};
