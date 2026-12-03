@@ -6,7 +6,8 @@
    Si le service de connexion ne se charge pas (réseau, configuration), l'accès reste ouvert :
    on ne bloque jamais un artisan à cause d'une panne. */
 (() => {
-  const TRIAL_DAYS = 14;
+  const TRIAL_DAYS = 2; // essai gratuit géré par Stripe (carte demandée, 0 € aujourd'hui)
+  const PORTAL = 'https://billing.stripe.com/p/login/test_cNi9AMclaeGK94a2Kg2cg00'; // espace client Stripe (résiliation)
   const ACTIVE = ['active', 'trialing', 'past_due']; // past_due : Stripe réessaie le paiement, on laisse l'accès
   const PLAN = { solo: 'Solo', equipe: 'Équipe', pro: 'Entreprise' };
   const isOpenRoute = () => /^#(abonnement|compte)(\/|$)/.test(location.hash) || location.hash.startsWith('#/');
@@ -23,10 +24,8 @@
     if (!u) return { ok: false, why: 'signedout' };
     const sub = u.publicMetadata && u.publicMetadata.chantio;
     if (sub && ACTIVE.includes(sub.status)) return { ok: true, sub };
-    const created = u.createdAt ? new Date(u.createdAt).getTime() : Date.now();
-    const left = Math.ceil((created + TRIAL_DAYS * 864e5 - Date.now()) / 864e5);
-    if (left > 0) return { ok: true, trial: left, sub };
-    return { ok: false, why: sub ? 'ended' : 'trial_over', sub };
+    // L'essai gratuit démarre sur Stripe (statut « trialing ») : sans abonnement, pas d'accès
+    return { ok: false, why: sub ? 'ended' : 'nosub', sub };
   }
 
   /* ---------- Écran de blocage ---------- */
@@ -64,12 +63,16 @@
   function lockContent(a) {
     if (a.why === 'signedout') {
       return `<h2 id="chantio-lock-t">Créez votre compte Chantio</h2>
-        <p>Essayez Chantio gratuitement pendant ${TRIAL_DAYS} jours, sans carte bancaire. Vous choisirez ensuite la formule qui vous convient.</p>
-        <div class="lk-btns"><a class="pri" href="#compte/inscription">Créer mon compte gratuit</a><a href="#compte">J’ai déjà un compte</a><a href="#abonnement">Voir les formules</a></div>`;
+        <p>Essayez Chantio gratuitement pendant ${TRIAL_DAYS} jours : 0 € aujourd’hui, résiliable à tout moment. Sans résiliation, l’abonnement choisi démarre à la fin de l’essai.</p>
+        <div class="lk-btns"><a class="pri" href="#compte/inscription">Créer mon compte</a><a href="#compte">J’ai déjà un compte</a><a href="#abonnement">Voir les formules</a></div>`;
     }
-    const ended = a.why === 'ended';
-    return `<h2 id="chantio-lock-t">${ended ? 'Votre abonnement est terminé' : 'Votre essai gratuit est terminé'}</h2>
-      <p>${ended ? 'Réactivez votre abonnement pour retrouver vos chantiers, devis et factures.' : `Merci d’avoir essayé Chantio pendant ${TRIAL_DAYS} jours. Choisissez une formule pour continuer : vos données sont conservées sur cet appareil.`}</p>
+    if (a.why === 'nosub') {
+      return `<h2 id="chantio-lock-t">Commencez votre essai gratuit</h2>
+        <p>Choisissez une formule et profitez de ${TRIAL_DAYS} jours gratuits : 0 € aujourd’hui, résiliable à tout moment. Sans résiliation, le premier mois est prélevé à la fin de l’essai.</p>
+        <div class="lk-btns"><a class="pri" href="#abonnement">Choisir ma formule</a><a href="#compte">Mon compte</a></div>`;
+    }
+    return `<h2 id="chantio-lock-t">Votre abonnement est terminé</h2>
+      <p>Réactivez votre abonnement pour retrouver vos chantiers, devis et factures.</p>
       <div class="lk-btns"><a class="pri" href="#abonnement">Choisir une formule</a><a href="#compte">Mon compte</a></div>`;
   }
 
@@ -93,10 +96,15 @@
     if (s && ACTIVE.includes(s.status)) {
       const end = s.periodEnd ? day(s.periodEnd) : '';
       if (s.status === 'past_due') return `<div class="chantio-sub warn"><b>Paiement en attente</b> pour votre formule ${esc(PLAN[s.plan] || s.plan)}. Stripe va réessayer : vérifiez votre moyen de paiement.</div>`;
-      return `<div class="chantio-sub">Votre formule : <b>${esc(PLAN[s.plan] || s.plan)}</b> (${s.cycle === 'an' ? 'annuelle' : 'mensuelle'}), active.${end ? ` ${s.cancelAtPeriodEnd ? 'Se termine' : 'Prochain renouvellement'} le ${end}.` : ''}</div>`;
+      const manage = ` <a href="${PORTAL}" target="_blank" rel="noopener">Gérer ou résilier</a>`;
+      if (s.status === 'trialing') {
+        if (s.cancelAtPeriodEnd) return `<div class="chantio-sub">Essai gratuit <b>${esc(PLAN[s.plan] || s.plan)}</b> résilié : vous gardez l’accès${end ? ` jusqu’au ${end}` : ''}, rien ne sera prélevé.${manage}</div>`;
+        return `<div class="chantio-sub">Essai gratuit en cours, formule <b>${esc(PLAN[s.plan] || s.plan)}</b>.${end ? ` Premier prélèvement le <b>${end}</b> si vous ne résiliez pas avant.` : ''}${manage}</div>`;
+      }
+      return `<div class="chantio-sub">Votre formule : <b>${esc(PLAN[s.plan] || s.plan)}</b> (${s.cycle === 'an' ? 'annuelle' : 'mensuelle'}), active.${end ? ` ${s.cancelAtPeriodEnd ? 'Se termine' : 'Prochain renouvellement'} le ${end}.` : ''}${manage}</div>`;
     }
-    if (a.trial) return `<div class="chantio-sub">Essai gratuit : <b>${a.trial} jour${a.trial > 1 ? 's' : ''} restant${a.trial > 1 ? 's' : ''}</b>. Choisissez une formule pour continuer après l’essai.</div>`;
-    return `<div class="chantio-sub warn"><b>${a.why === 'ended' ? 'Abonnement terminé.' : 'Essai gratuit terminé.'}</b> Choisissez une formule pour retrouver l’accès.</div>`;
+    if (a.why === 'nosub') return `<div class="chantio-sub"><b>Essai gratuit de ${TRIAL_DAYS} jours</b> : choisissez une formule ci-dessous. 0 € aujourd’hui, résiliable à tout moment.</div>`;
+    return `<div class="chantio-sub warn"><b>Abonnement terminé.</b> Choisissez une formule pour retrouver l’accès.</div>`;
   }
 
   function apply() {

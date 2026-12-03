@@ -19,7 +19,7 @@ Site en ligne : https://chantio-ivory.vercel.app
 | `api/assistant.js` | Assistant IA (appelle l'API Anthropic côté serveur) |
 | `api/config.js` | Donne au navigateur la clé publique Clerk |
 | `api/stripe-webhook.js` | Reçoit les événements Stripe (paiement, renouvellement, résiliation) et écrit l'état de l'abonnement dans le compte Clerk |
-| `assets/access.js` | Accès réservé : compte obligatoire, essai gratuit de 14 jours, puis abonnement actif |
+| `assets/access.js` | Accès réservé : compte obligatoire + abonnement Stripe (essai gratuit de 2 jours géré par Stripe : 0 € puis prélèvement automatique, résiliable à tout moment) |
 
 ## Modifier le site
 

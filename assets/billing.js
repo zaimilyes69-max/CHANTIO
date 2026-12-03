@@ -4,12 +4,17 @@
    ▼ À REMPLIR : collez ici vos liens de paiement Stripe (Payment Links) et, si vous acceptez
      le virement, votre IBAN. Un moyen sans lien/IBAN s'affiche comme « bientôt disponible ». */
 const PAY={
-  // Liens Stripe en MODE TEST (prix TTC, TVA 20 % incluse). À remplacer par les liens du mode réel avant le lancement.
+  // Liens Stripe en MODE TEST (compte Stripe « Chantio », prix TTC, TVA 20 % incluse), avec essai gratuit de 2 jours :
+  // 0 € aujourd'hui, carte enregistrée, prélèvement automatique à la fin de l'essai sauf résiliation.
+  // À remplacer par les liens du mode réel avant le lancement.
   links:{
-    solo:   {mois:'https://buy.stripe.com/test_6oU6oJ0r49jFblGcDHeIw06', an:'https://buy.stripe.com/test_4gMbJ3flYeDZ9dyfPTeIw07'},
-    equipe: {mois:'https://buy.stripe.com/test_dRmdRb3Dg8fBcpK9rveIw08', an:'https://buy.stripe.com/test_3cI28t8XAdzV3TeavzeIw09'},
-    pro:    {mois:'https://buy.stripe.com/test_aFa4gBddQanJgG00UZeIw0a', an:'https://buy.stripe.com/test_eVq7sN1v8fI361m337eIw0b'}
+    solo:   {mois:'https://buy.stripe.com/test_cNi9AMclaeGK94a2Kg2cg00', an:'https://buy.stripe.com/test_8x27sEbh66ae3JQ5Ws2cg01'},
+    equipe: {mois:'https://buy.stripe.com/test_6oU8wIfxmgOS3JQ70w2cg02', an:'https://buy.stripe.com/test_5kQbIU2KAgOS6W25Ws2cg03'},
+    pro:    {mois:'https://buy.stripe.com/test_3cI5kw70Qbuyeou0C82cg04', an:'https://buy.stripe.com/test_8x23co70Q9mqcgmesY2cg05'}
   },
+  trialDays:2,
+  // Espace client Stripe : le client y gère sa carte, ses factures et résilie quand il veut
+  portal:'https://billing.stripe.com/p/login/test_cNi9AMclaeGK94a2Kg2cg00',
   iban:'', bic:'', titulaire:''
 };
 
@@ -51,7 +56,7 @@ const PAY={
   function render(el){
     el.innerHTML=`
       <div class="bill-head">
-        <p class="hint">Prix hors taxes, TVA 20 % en sus.</p>
+        <p class="hint"><b>Essai gratuit de ${PAY.trialDays} jours</b> : 0 € aujourd’hui, résiliable à tout moment. Prix hors taxes, TVA 20 % en sus.</p>
         <div class="seg" role="group" aria-label="Facturation">
           <button type="button" data-cycle="mois" aria-pressed="${cycle==='mois'}">Mensuel</button>
           <button type="button" data-cycle="an" aria-pressed="${cycle==='an'}">Annuel <span class="save-pill">2 mois offerts</span></button>
@@ -64,7 +69,7 @@ const PAY={
           <div class="bill-price"><b>${eur(price(p))}</b><span>HT / ${cycle==='an'?'an':'mois'}</span></div>
           <p class="small bill-eq">${cycle==='an'?`soit ${eur(Math.round(p.m*10/12*100)/100)} HT par mois`:`ou ${eur(p.m*10)} HT par an`}</p>
           <ul>${p.feat.map(f=>`<li>${check}${f}</li>`).join('')}</ul>
-          <button type="button" class="btn ${p.best?'pri':''}" data-plan="${p.id}">Choisir ${p.name}</button>
+          <button type="button" class="btn ${p.best?'pri':''}" data-plan="${p.id}">Essayer ${PAY.trialDays} jours gratuits</button>
         </article>`).join('')}
       </div>
       <div class="bill-methods">
@@ -80,6 +85,7 @@ const PAY={
     const ret=document.activeElement;
     const draw=()=>{
       const ht=price(p),tva=Math.round(ht*20)/100,ttc=ht+tva;
+      const trialEnd=new Date(Date.now()+PAY.trialDays*864e5).toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
       const link=withCustomer(safe(linkFor(p.id,cycle)));
       const ref=`CHANTIO-${p.id.toUpperCase()}-${new Date().toISOString().slice(0,10).replace(/-/g,'')}`;
       let action;
@@ -93,8 +99,8 @@ const PAY={
           </div><p class="small">L’abonnement est activé à réception du virement.</p>`
           :`<p class="bill-off">Le virement n’est pas encore disponible. Choisissez un autre moyen de paiement.</p>`;
       }else{
-        action=link?`<a class="btn pri bill-pay" href="${esc(link)}" target="_blank" rel="noopener">${ico('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',18)}Payer ${eur(ttc)} TTC</a>
-          <p class="small bill-secure">Vous allez être redirigé vers une page de paiement sécurisée (Stripe). Chantio ne voit jamais vos numéros de carte.</p>`
+        action=link?`<a class="btn pri bill-pay" href="${esc(link)}" target="_blank" rel="noopener">${ico('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',18)}Commencer l’essai gratuit</a>
+          <p class="small bill-secure">0 € aujourd’hui. Votre carte est enregistrée sur la page sécurisée de Stripe (Chantio ne voit jamais vos numéros). Sans résiliation avant le ${trialEnd}, ${eur(ttc)} TTC seront prélevés, puis ${cycle==='an'?'chaque année':'chaque mois'}.</p>`
           :`<p class="bill-off">Le paiement en ligne n’est pas encore ouvert pour cette formule. Revenez bientôt.</p>`;
       }
       ov.innerHTML=`<div class="dialog bill-dialog" role="dialog" aria-modal="true" aria-labelledby="bill-t">
@@ -107,8 +113,9 @@ const PAY={
           <div class="bill-sum">
             <div><span>Formule ${p.name} · ${cycle==='an'?'12 mois':'1 mois'}</span><span class="num">${eur(ht)}</span></div>
             <div><span>TVA 20 %</span><span class="num">${eur(tva)}</span></div>
-            <div class="big"><span>Total TTC</span><span class="num">${eur(ttc)}</span></div>
-            <p class="small">${cycle==='an'?'Renouvelé chaque année':'Renouvelé chaque mois'}</p>
+            <div><span>Total TTC ${cycle==='an'?'par an':'par mois'}</span><span class="num">${eur(ttc)}</span></div>
+            <div class="big"><span>À payer aujourd’hui</span><span class="num">0 €</span></div>
+            <p class="small">Essai gratuit de ${PAY.trialDays} jours, résiliable à tout moment. Premier prélèvement le ${trialEnd} si vous ne résiliez pas, puis ${cycle==='an'?'chaque année':'chaque mois'}.</p>
           </div>
           <fieldset class="bill-pick"><legend>Moyen de paiement</legend>
             ${METHODS.map(m=>{const dis=m.id==='virement'&&cycle!=='an';return `<label class="bill-opt${dis?' dis':''}">
