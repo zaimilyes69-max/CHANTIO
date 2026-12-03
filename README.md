@@ -18,6 +18,8 @@ Site en ligne : https://chantio-ivory.vercel.app
 | `assets/auth.js` | Onglet Mon compte (connexion / inscription via Clerk) |
 | `api/assistant.js` | Assistant IA (appelle l'API Anthropic côté serveur) |
 | `api/config.js` | Donne au navigateur la clé publique Clerk |
+| `api/stripe-webhook.js` | Reçoit les événements Stripe (paiement, renouvellement, résiliation) et écrit l'état de l'abonnement dans le compte Clerk |
+| `assets/access.js` | Accès réservé : compte obligatoire, essai gratuit de 14 jours, puis abonnement actif |
 
 ## Modifier le site
 
@@ -29,5 +31,9 @@ Site en ligne : https://chantio-ivory.vercel.app
 
 - `ANTHROPIC_API_KEY` : clé de l'assistant IA (secrète).
 - `CLERK_PUBLISHABLE_KEY` : clé publique Clerk pour les comptes. Elle n'est plus utilisée : la clé est maintenant écrite dans `index.html` (`window.CHANTIO_CONFIG`), qui passe en priorité.
+
+- `STRIPE_SECRET_KEY` : clé secrète Stripe (secrète).
+- `STRIPE_WEBHOOK_SECRET` : secret de signature du webhook Stripe `…/api/stripe-webhook` (secret).
+- `CLERK_SECRET_KEY` : clé secrète Clerk, pour écrire l'abonnement dans le compte (secrète).
 
 Ne mettez jamais de clé secrète (`sk-…`) dans les fichiers du dépôt.

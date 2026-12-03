@@ -1,0 +1,171 @@
+/* Chantio — accès réservé aux abonnés
+   Règle : il faut un compte. Chaque nouveau compte a un essai gratuit de TRIAL_DAYS jours ;
+   ensuite, il faut un abonnement Stripe actif. L'état de l'abonnement est écrit dans le compte
+   Clerk (public_metadata.chantio) par la fonction serveur /api/stripe-webhook.
+   Les onglets « Abonnement » et « Mon compte » restent toujours ouverts.
+   Si le service de connexion ne se charge pas (réseau, configuration), l'accès reste ouvert :
+   on ne bloque jamais un artisan à cause d'une panne. */
+(() => {
+  const TRIAL_DAYS = 14;
+  const ACTIVE = ['active', 'trialing', 'past_due']; // past_due : Stripe réessaie le paiement, on laisse l'accès
+  const PLAN = { solo: 'Solo', equipe: 'Équipe', pro: 'Entreprise' };
+  const isOpenRoute = () => /^#(abonnement|compte)(\/|$)/.test(location.hash) || location.hash.startsWith('#/');
+
+  let clerk = null;
+  let lastReload = 0;
+
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const day = (iso) => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+
+  function access() {
+    if (!clerk) return { ok: true, unknown: true };
+    const u = clerk.user;
+    if (!u) return { ok: false, why: 'signedout' };
+    const sub = u.publicMetadata && u.publicMetadata.chantio;
+    if (sub && ACTIVE.includes(sub.status)) return { ok: true, sub };
+    const created = u.createdAt ? new Date(u.createdAt).getTime() : Date.now();
+    const left = Math.ceil((created + TRIAL_DAYS * 864e5 - Date.now()) / 864e5);
+    if (left > 0) return { ok: true, trial: left, sub };
+    return { ok: false, why: sub ? 'ended' : 'trial_over', sub };
+  }
+
+  /* ---------- Écran de blocage ---------- */
+  const style = document.createElement('style');
+  style.textContent = `
+  #chantio-lock{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px;
+    padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom));
+    background:linear-gradient(160deg,var(--navy-2,#132a55),var(--navy,#0b1730));overflow:auto}
+  #chantio-lock[hidden]{display:none}
+  #chantio-lock .lk{max-width:440px;width:100%;background:#fff;border-radius:20px;padding:28px 24px;box-shadow:0 20px 60px #0006;text-align:center}
+  #chantio-lock .lk-ic{width:52px;height:52px;margin:0 auto 14px;border-radius:16px;display:grid;place-items:center;background:var(--blue-wash,#eef3ff);color:var(--blue,#1f4fd1)}
+  #chantio-lock h2{margin:0 0 8px;font-size:23px;line-height:1.2;color:var(--ink,#0e1726)}
+  #chantio-lock p{margin:0 0 20px;color:var(--ink-2,#334155);font-size:15px;line-height:1.5}
+  #chantio-lock .lk-btns{display:grid;gap:10px}
+  #chantio-lock .lk-btns a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:10px;font-weight:700;text-decoration:none;border:1px solid var(--line-2,#d5dbe5);color:var(--ink,#0e1726);background:#fff}
+  #chantio-lock .lk-btns a.pri{background:var(--blue,#1f4fd1);border-color:var(--blue,#1f4fd1);color:#fff}
+  .chantio-sub{margin:0 0 16px;padding:12px 14px;border-radius:12px;background:var(--blue-wash,#eef3ff);color:var(--ink,#0e1726);font-size:14px;line-height:1.45}
+  .chantio-sub.warn{background:#fffaeb;color:#7a2e0e}
+  .chantio-sub b{font-weight:750}
+  .chantio-toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;
+    max-width:calc(100vw - 32px);background:var(--navy,#0b1730);color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;box-shadow:0 10px 30px #0005}`;
+  document.head.append(style);
+
+  const lock = document.createElement('div');
+  lock.id = 'chantio-lock';
+  lock.hidden = true;
+  lock.setAttribute('role', 'dialog');
+  lock.setAttribute('aria-modal', 'true');
+  lock.setAttribute('aria-labelledby', 'chantio-lock-t');
+  document.body.append(lock);
+
+  const ICON = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+
+  function lockContent(a) {
+    if (a.why === 'signedout') {
+      return `<h2 id="chantio-lock-t">Créez votre compte Chantio</h2>
+        <p>Essayez Chantio gratuitement pendant ${TRIAL_DAYS} jours, sans carte bancaire. Vous choisirez ensuite la formule qui vous convient.</p>
+        <div class="lk-btns"><a class="pri" href="#compte/inscription">Créer mon compte gratuit</a><a href="#compte">J’ai déjà un compte</a><a href="#abonnement">Voir les formules</a></div>`;
+    }
+    const ended = a.why === 'ended';
+    return `<h2 id="chantio-lock-t">${ended ? 'Votre abonnement est terminé' : 'Votre essai gratuit est terminé'}</h2>
+      <p>${ended ? 'Réactivez votre abonnement pour retrouver vos chantiers, devis et factures.' : `Merci d’avoir essayé Chantio pendant ${TRIAL_DAYS} jours. Choisissez une formule pour continuer : vos données sont conservées sur cet appareil.`}</p>
+      <div class="lk-btns"><a class="pri" href="#abonnement">Choisir une formule</a><a href="#compte">Mon compte</a></div>`;
+  }
+
+  /* ---------- État de l'abonnement sur la page Abonnement ---------- */
+  function statusLine(a) {
+    if (a.unknown) return '';
+    if (a.why === 'signedout') return `<div class="chantio-sub">Connectez-vous ou <a href="#compte/inscription">créez votre compte</a> avant de payer : l’abonnement sera rattaché à votre compte.</div>`;
+    const s = a.sub;
+    if (s && ACTIVE.includes(s.status)) {
+      const end = s.periodEnd ? day(s.periodEnd) : '';
+      if (s.status === 'past_due') return `<div class="chantio-sub warn"><b>Paiement en attente</b> pour votre formule ${esc(PLAN[s.plan] || s.plan)}. Stripe va réessayer : vérifiez votre moyen de paiement.</div>`;
+      return `<div class="chantio-sub">Votre formule : <b>${esc(PLAN[s.plan] || s.plan)}</b> (${s.cycle === 'an' ? 'annuelle' : 'mensuelle'}), active.${end ? ` ${s.cancelAtPeriodEnd ? 'Se termine' : 'Prochain renouvellement'} le ${end}.` : ''}</div>`;
+    }
+    if (a.trial) return `<div class="chantio-sub">Essai gratuit : <b>${a.trial} jour${a.trial > 1 ? 's' : ''} restant${a.trial > 1 ? 's' : ''}</b>. Choisissez une formule pour continuer après l’essai.</div>`;
+    return `<div class="chantio-sub warn"><b>${a.why === 'ended' ? 'Abonnement terminé.' : 'Essai gratuit terminé.'}</b> Choisissez une formule pour retrouver l’accès.</div>`;
+  }
+
+  function apply() {
+    const a = access();
+    const locked = !a.ok && !isOpenRoute();
+    if (locked) {
+      const html = `<div class="lk"><div class="lk-ic">${ICON}</div>${lockContent(a)}</div>`;
+      if (lock.dataset.html !== html) {
+        lock.innerHTML = html;
+        lock.dataset.html = html;
+      }
+    }
+    lock.hidden = !locked;
+    document.documentElement.style.overflow = locked ? 'hidden' : '';
+
+    const head = document.querySelector('.bill-head');
+    if (head) {
+      const html = statusLine(a);
+      let box = document.getElementById('chantio-sub');
+      if (!html) box?.remove();
+      else {
+        if (!box) {
+          box = document.createElement('div');
+          box.id = 'chantio-sub';
+          head.before(box);
+        }
+        if (box.dataset.html !== html) {
+          box.innerHTML = html;
+          box.dataset.html = html;
+        }
+      }
+    }
+  }
+
+  // Après un paiement, le webhook met à jour le compte : on relit le compte au retour sur la page
+  function refresh() {
+    if (!clerk?.user || Date.now() - lastReload < 8000) return;
+    lastReload = Date.now();
+    clerk.user.reload().then(apply, () => {});
+  }
+
+  // Payer sans être connecté rendrait l'abonnement impossible à rattacher : on demande d'abord un compte
+  document.addEventListener(
+    'click',
+    (e) => {
+      const pay = e.target.closest && e.target.closest('a.bill-pay');
+      if (!pay || !clerk || clerk.user) return;
+      e.preventDefault();
+      document.querySelector('.bill-ov [data-close]')?.click();
+      location.hash = '#compte/inscription';
+      const t = document.createElement('div');
+      t.className = 'chantio-toast';
+      t.textContent = 'Créez votre compte (ou connectez-vous) avant de choisir votre formule.';
+      document.body.append(t);
+      setTimeout(() => t.remove(), 5000);
+    },
+    true
+  );
+
+  addEventListener('hashchange', () => {
+    apply();
+    if (/^#abonnement/.test(location.hash)) refresh();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refresh();
+  });
+  const root = document.getElementById('root');
+  if (root) new MutationObserver(() => apply()).observe(root, { childList: true, subtree: true });
+
+  // Le module de connexion (auth.js) charge Clerk et le partage ici
+  const start = () => {
+    if (!window.chantioAuth) return setTimeout(start, 50);
+    window.chantioAuth
+      .ready()
+      .then((c) => {
+        if (!c) return; // pas de clé Clerk configurée : accès ouvert
+        clerk = c;
+        clerk.addListener(() => apply());
+        apply();
+      })
+      .catch(() => {}); // panne du service de connexion : accès ouvert
+  };
+  apply();
+  start();
+})();

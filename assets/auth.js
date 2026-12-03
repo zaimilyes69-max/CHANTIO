@@ -47,6 +47,9 @@
     return loading;
   }
 
+  // Partagé avec assets/access.js (accès réservé aux abonnés) : un seul chargement de Clerk pour tout le site
+  window.chantioAuth={ready:()=>keyReady.then(()=>KEY?load():null)};
+
   const shell=(inner)=>`<div class="page-head"><div><h1>Mon compte</h1><p class="lede">Connectez-vous ou créez votre compte Chantio.</p></div></div>${inner}`;
 
   function benefits(){
