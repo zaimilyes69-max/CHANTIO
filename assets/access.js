@@ -32,10 +32,11 @@
   /* ---------- Écran de blocage ---------- */
   const style = document.createElement('style');
   style.textContent = `
-  #chantio-lock{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px;
+  #chantio-lock{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:24px;
     padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom));
     background:linear-gradient(160deg,var(--navy-2,#132a55),var(--navy,#0b1730));overflow:auto}
   #chantio-lock[hidden]{display:none}
+  .chantio-locked .fab,.chantio-locked .assistant{display:none!important}
   #chantio-lock .lk{max-width:440px;width:100%;background:#fff;border-radius:20px;padding:28px 24px;box-shadow:0 20px 60px #0006;text-align:center}
   #chantio-lock .lk-ic{width:52px;height:52px;margin:0 auto 14px;border-radius:16px;display:grid;place-items:center;background:var(--blue-wash,#eef3ff);color:var(--blue,#1f4fd1)}
   #chantio-lock h2{margin:0 0 8px;font-size:23px;line-height:1.2;color:var(--ink,#0e1726)}
@@ -72,6 +73,18 @@
       <div class="lk-btns"><a class="pri" href="#abonnement">Choisir une formule</a><a href="#compte">Mon compte</a></div>`;
   }
 
+  // L'écran de blocage laisse visibles l'en-tête et la barre d'onglets (en haut, ou en bas sur téléphone)
+  function place() {
+    const top = document.querySelector('.top');
+    const tabs = document.querySelector('.tabs');
+    const t = top ? Math.max(0, top.getBoundingClientRect().bottom) : 0;
+    let b = 0;
+    if (tabs && getComputedStyle(tabs).position === 'fixed') b = Math.max(0, innerHeight - tabs.getBoundingClientRect().top);
+    lock.style.top = t + 'px';
+    lock.style.bottom = b + 'px';
+  }
+  addEventListener('resize', () => { if (!lock.hidden) place(); });
+
   /* ---------- État de l'abonnement sur la page Abonnement ---------- */
   function statusLine(a) {
     if (a.unknown) return '';
@@ -97,7 +110,9 @@
       }
     }
     lock.hidden = !locked;
+    if (locked) place();
     document.documentElement.style.overflow = locked ? 'hidden' : '';
+    document.documentElement.classList.toggle('chantio-locked', locked); // l'assistant IA est réservé aux comptes actifs
 
     const head = document.querySelector('.bill-head');
     if (head) {
