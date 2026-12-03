@@ -13,7 +13,7 @@ const ROLES = ['admin', 'none'];
 async function clerk(path, opts = {}) {
   const r = await fetch(CLERK + path, {
     ...opts,
-    headers: { Authorization: `Bearer ${process.env.CLERK_SECRET_KEY}`, 'Content-Type': 'application/json', ...(opts.headers || {}) },
+    headers: { Authorization: `Bearer ${(process.env.CLERK_SECRET_KEY || "").trim()}`, 'Content-Type': 'application/json', ...(opts.headers || {}) },
   });
   if (!r.ok) throw Object.assign(new Error(`clerk ${r.status}`), { status: r.status });
   return r.json();
@@ -71,7 +71,7 @@ module.exports = async (req, res) => {
     me = await getUser(id);
   } catch (e) {
     console.error('admin auth', e.message);
-    return res.status(503).json({ error: 'unavailable' });
+    return res.status(503).json({ error: 'unavailable', reason: String(e.message || '').slice(0, 40) });
   }
   if (me?.public_metadata?.role !== 'owner') return res.status(403).json({ error: 'forbidden' });
 

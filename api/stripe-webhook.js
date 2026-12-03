@@ -52,7 +52,7 @@ async function stripe(path, { method = 'GET', form } = {}) {
   const r = await fetch(STRIPE + path, {
     method,
     headers: {
-      Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}`,
+      Authorization: `Bearer ${(process.env.STRIPE_SECRET_KEY || "").trim()}`,
       ...(form ? { 'Content-Type': 'application/x-www-form-urlencoded' } : {}),
     },
     body: form ? new URLSearchParams(form).toString() : undefined,
@@ -65,7 +65,7 @@ async function stripe(path, { method = 'GET', form } = {}) {
 async function setClerkAccess(userId, chantio) {
   const r = await fetch(`${CLERK}/users/${encodeURIComponent(userId)}/metadata`, {
     method: 'PATCH',
-    headers: { Authorization: `Bearer ${process.env.CLERK_SECRET_KEY}`, 'Content-Type': 'application/json' },
+    headers: { Authorization: `Bearer ${(process.env.CLERK_SECRET_KEY || "").trim()}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ public_metadata: { chantio } }),
   });
   if (!r.ok) throw new Error(`clerk ${r.status}`);
