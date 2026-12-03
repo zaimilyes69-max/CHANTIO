@@ -140,7 +140,7 @@ module.exports = async (req, res) => {
   } catch {
     return res.status(413).json({ error: 'too_large' });
   }
-  if (!verify(body, req.headers['stripe-signature'], process.env.STRIPE_WEBHOOK_SECRET)) {
+  if (!verify(body, req.headers['stripe-signature'], process.env.STRIPE_WEBHOOK_SECRET.trim())) {
     return res.status(400).json({ error: 'bad_signature' });
   }
 
