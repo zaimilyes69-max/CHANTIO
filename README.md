@@ -38,3 +38,11 @@ Site en ligne : https://chantio-ivory.vercel.app
 - `CLERK_SECRET_KEY` : clé secrète Clerk, pour écrire l'abonnement dans le compte (secrète).
 
 Ne mettez jamais de clé secrète (`sk-…`) dans les fichiers du dépôt.
+
+## Administrateurs
+
+Un administrateur a accès à tout Chantio (et à l'assistant IA) sans abonnement.
+Pour donner le rôle : tableau de bord Clerk → **Users** → choisir le compte → **Metadata** →
+**Public** → `{"role": "admin"}` → Save. Pour le retirer, supprimer la ligne `role`.
+Le compte doit d'abord exister (la personne s'inscrit sur le site). Un client ne peut pas se donner ce rôle :
+les métadonnées publiques ne se modifient que depuis le tableau de bord ou le serveur.
