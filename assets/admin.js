@@ -86,7 +86,7 @@
   #chantio-admin .ad-search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mute,#64748b)}
   #chantio-admin input,#chantio-admin select{min-height:42px;border:1px solid var(--line-2,#d5dbe5);border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--ink,#0e1726)}
   #chantio-admin input{width:100%;padding:0 12px 0 38px}
-  #chantio-admin select{padding:0 10px}
+  #chantio-admin select{padding:0 10px;width:auto;flex:none;max-width:100%}
   #chantio-admin .ad-chips{display:flex;gap:6px;padding:0 14px 12px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line,#e2e8f0)}
   #chantio-admin .ad-chips button{flex:none;min-height:34px;border-radius:999px;font-size:14px;font-weight:600;padding:0 12px}
   #chantio-admin .ad-chips button[aria-pressed=true]{background:var(--ink,#0e1726);border-color:var(--ink,#0e1726);color:#fff}
