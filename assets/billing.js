@@ -4,13 +4,12 @@
    ▼ À REMPLIR : collez ici vos liens de paiement Stripe (Payment Links) et, si vous acceptez
      le virement, votre IBAN. Un moyen sans lien/IBAN s'affiche comme « bientôt disponible ». */
 const PAY={
-  // Liens Stripe en MODE TEST du compte Stripe de Jabir (prix TTC, TVA 20 % incluse).
+  // Liens Stripe en MODE RÉEL du compte Stripe de Jabir (prix TTC, TVA 20 % incluse).
   // Essai gratuit de 2 jours : activé sur chacun de ces liens dans le Stripe de Jabir (« Inclure un essai gratuit »).
-  // À remplacer par les liens du mode réel avant le lancement.
   links:{
-    solo:   {mois:'https://buy.stripe.com/test_6oU6oJ0r49jFblGcDHeIw06', an:'https://buy.stripe.com/test_4gMbJ3flYeDZ9dyfPTeIw07'},
-    equipe: {mois:'https://buy.stripe.com/test_dRmdRb3Dg8fBcpK9rveIw08', an:'https://buy.stripe.com/test_3cI28t8XAdzV3TeavzeIw09'},
-    pro:    {mois:'https://buy.stripe.com/test_aFa4gBddQanJgG00UZeIw0a', an:'https://buy.stripe.com/test_eVq7sN1v8fI361m337eIw0b'}
+    solo:   {mois:'https://buy.stripe.com/eVqdRbddQ53p75qbzDeIw00', an:'https://buy.stripe.com/6oU5kF5Lo9jF3Te47beIw01'},
+    equipe: {mois:'https://buy.stripe.com/9B614p7TwfI3gG0cDHeIw02', an:'https://buy.stripe.com/bJe3cx1v87bx4Xi5bfeIw03'},
+    pro:    {mois:'https://buy.stripe.com/7sY4gBddQgM7dtOeLPeIw04', an:'https://buy.stripe.com/bJe6oJ6PsanJfBWdHLeIw05'}
   },
   trialDays:2,
   // Espace client Stripe : le client y gère sa carte, ses factures et résilie quand il veut
@@ -21,7 +20,7 @@ const PAY={
 (()=>{
   const root=document.getElementById('root');if(!root)return;
   const PLANS=[
-    {id:'solo',name:'Solo',m:19,who:'Pour l’artisan qui travaille seul',feat:['1 utilisateur','Devis et factures illimités','Relances e-mail préparées','Assistant IA chantier']},
+    {id:'solo',name:'Solo',m:19,who:'Pour l’artisan qui travaille seul',feat:['1 utilisateur','Devis et factures illimités','Relances e-mail préparées']},
     {id:'equipe',name:'Équipe',m:49,who:'Pour une petite équipe',feat:['Jusqu’à 5 comptes','Planning partagé','Tout de l’offre Solo'],best:true},
     {id:'pro',name:'Entreprise',m:99,who:'Pour les entreprises structurées',feat:['Comptes illimités','Export comptable','Tout de l’offre Équipe']}
   ];

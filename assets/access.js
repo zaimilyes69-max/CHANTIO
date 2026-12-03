@@ -7,7 +7,7 @@
    on ne bloque jamais un artisan à cause d'une panne. */
 (() => {
   const TRIAL_DAYS = 2; // essai gratuit géré par Stripe (carte demandée, 0 € aujourd'hui)
-  const PORTAL = 'https://billing.stripe.com/p/login/test_eVqdRbddQ53p75qbzDeIw00'; // espace client Stripe de Jabir (mode test) : carte, factures, résiliation
+  const PORTAL = 'https://billing.stripe.com/p/login/eVqdRbddQ53p75qbzDeIw00'; // espace client Stripe de Jabir (mode réel) : carte, factures, résiliation
   const ACTIVE = ['active', 'trialing', 'past_due']; // past_due : Stripe réessaie le paiement, on laisse l'accès
   const PLAN = { solo: 'Solo', equipe: 'Équipe', pro: 'Entreprise' };
   const isOpenRoute = () => /^#(abonnement|compte)(\/|$)/.test(location.hash) || location.hash.startsWith('#/');
