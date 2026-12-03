@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chantio — logiciel de devis, factures et chantiers pour artisans du BTP</title>
+<meta name="description" content="Chantio est le logiciel de gestion de chantier des artisans du bâtiment : devis, factures électroniques conformes, suivi des chantiers, clients, planning, relances et assistant IA. Dès 19 € par mois.">
+<link rel="canonical" href="https://chantio-ivory.vercel.app/presentation">
+<meta name="theme-color" content="#0b1730">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Chantio">
+<meta property="og:title" content="Chantio — devis, factures et chantiers pour artisans du BTP">
+<meta property="og:description" content="Devis, factures électroniques, suivi des chantiers, planning et relances, au même endroit. Pensé pour les artisans du bâtiment.">
+<meta property="og:url" content="https://chantio-ivory.vercel.app/presentation">
+<meta property="og:image" content="https://chantio-ivory.vercel.app/apple-touch-icon.png">
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Chantio",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web, iOS, Android",
+  "inLanguage": "fr-FR",
+  "url": "https://chantio-ivory.vercel.app/",
+  "description": "Logiciel de gestion de chantier pour artisans du BTP : devis, factures électroniques, clients, chantiers, planning, relances et assistant IA.",
+  "offers": [
+    {"@type": "Offer", "name": "Solo", "price": "19", "priceCurrency": "EUR"},
+    {"@type": "Offer", "name": "Équipe", "price": "49", "priceCurrency": "EUR"},
+    {"@type": "Offer", "name": "Entreprise", "price": "99", "priceCurrency": "EUR"}
+  ]
+}
+</script>
+<style>
+@font-face{font-family:Archivo;src:url(/fonts/archivo-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--navy:#0b1730;--navy-2:#132a55;--blue:#1f4fd1;--ink:#0e1726;--ink-2:#334155;--mute:#64748b;--line:#e2e8f0;--panel:#eef2f8}
+*{box-sizing:border-box}
+body{margin:0;font-family:Archivo,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header.top{background:linear-gradient(180deg,var(--navy),var(--navy-2));color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px}
+.logo{display:block;width:200px;height:30px;background:url(/assets/logo-header.png) left center/contain no-repeat}
+.logo span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;transition:transform .15s ease,background-color .15s ease}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:linear-gradient(180deg,#2c5ce3,var(--blue));color:#fff;box-shadow:0 8px 22px -8px #1f4fd1aa}
+.btn.pri:hover{background:linear-gradient(180deg,#2552d1,#173ea6)}
+.btn.ghost{border:1px solid #ffffff40;color:#fff}
+.btn.ghost:hover{background:#ffffff14}
+.hero{padding-top:56px;padding-bottom:72px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-.03em;margin:0 0 18px;font-weight:800}
+.hero p{font-size:19px;color:#ffffffcc;margin:0 0 28px;max-width:54ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero ul{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;color:#ffffffb3;font-size:14.5px}
+.hero li::before{content:"✓ ";color:#8db8ff;font-weight:700}
+.card{background:#fff;color:var(--ink);border-radius:18px;padding:22px;box-shadow:0 30px 60px -20px #00000066}
+.card h2{font-size:15px;margin:0 0 14px;color:var(--mute);font-weight:650}
+.row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+.row b{font-variant-numeric:tabular-nums}
+.tag{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px}
+.ok{background:#ecfdf3;color:#067647}.wait{background:#fffaeb;color:#b54708}.late{background:#fef3f2;color:#d92d20}
+section{padding:72px 0}
+section.alt{background:var(--panel)}
+h2.t{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.02em;margin:0 0 10px;font-weight:780}
+p.lead{color:var(--mute);font-size:17px;margin:0 0 36px;max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.feat h3{margin:0 0 6px;font-size:17px}
+.feat p{margin:0;color:var(--ink-2);font-size:15px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plan{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:6px}
+.plan.best{border-color:var(--blue);box-shadow:0 0 0 3px #1f4fd11f}
+.plan h3{margin:0;font-size:18px}
+.price{font-size:34px;font-weight:800;letter-spacing:-.02em}
+.price small{font-size:14px;font-weight:500;color:var(--mute)}
+.plan ul{margin:8px 0 0;padding-left:18px;color:var(--ink-2);font-size:15px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin:10px 0 0;color:var(--ink-2)}
+footer{background:var(--navy);color:#ffffffb3;padding:36px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:28px}.grid,.plans{grid-template-columns:1fr}.logo{width:160px;height:24px}.nav .btn.ghost{display:none}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap nav">
+    <a class="logo" href="/presentation"><span>Chantio</span></a>
+    <div class="cta"><a class="btn ghost" href="#tarifs">Tarifs</a><a class="btn pri" href="/">Ouvrir Chantio</a></div>
+  </div>
+  <div class="wrap hero">
+    <div>
+      <h1>Chantio, le logiciel de chantier des artisans du bâtiment</h1>
+      <p>Devis, factures, suivi des chantiers, clients, planning et relances : tout votre administratif au même endroit, sur ordinateur et sur téléphone.</p>
+      <div class="cta"><a class="btn pri" href="/">Essayer Chantio</a><a class="btn ghost" href="#fonctions">Voir les fonctions</a></div>
+      <ul><li>Factures électroniques 2026</li><li>Assistant IA</li><li>Pensé pour le mobile</li></ul>
+    </div>
+    <div class="card" aria-label="Exemple de tableau de bord">
+      <h2>Ce mois-ci</h2>
+      <div class="row"><span>Facture F-2026-041 · Martin</span><span class="tag ok">Payée</span></div>
+      <div class="row"><span>Devis D-2026-057 · Rénovation SDB</span><span class="tag wait">Envoyé</span></div>
+      <div class="row"><span>Facture F-2026-038 · Dupont</span><span class="tag late">En retard</span></div>
+      <div class="row"><span>Reste à encaisser</span><b>4 860 €</b></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="fonctions">
+  <div class="wrap">
+    <h2 class="t">Tout ce qu'il faut pour gérer vos chantiers</h2>
+    <p class="lead">Chantio remplace les tableurs, les carnets et les relances oubliées. Vous saisissez une fois, Chantio s'occupe du reste.</p>
+    <div class="grid">
+      <div class="feat"><h3>Devis en quelques minutes</h3><p>Lignes, unités, TVA à 5,5 %, 10 % ou 20 % : vos devis sont propres et prêts à envoyer, puis transformés en facture d'un clic.</p></div>
+      <div class="feat"><h3>Factures électroniques</h3><p>Préparez la réforme : export au format Factur-X (CII), nouvelles mentions obligatoires et suivi des statuts (déposée, rejetée, encaissée).</p></div>
+      <div class="feat"><h3>Suivi des chantiers</h3><p>Avancement, montants, documents : chaque chantier a sa fiche, et vous voyez d'un coup d'œil ce qui reste à faire et à encaisser.</p></div>
+      <div class="feat"><h3>Clients et relances</h3><p>Votre carnet de clients et des e-mails de relance préparés pour les factures en retard. Fini les impayés oubliés.</p></div>
+      <div class="feat"><h3>Planning de la semaine</h3><p>Visites, interventions et rendez-vous sur un planning clair, partagé avec votre équipe.</p></div>
+      <div class="feat"><h3>Assistant IA</h3><p>Posez vos questions de chantier et faites réécrire vos e-mails clients dans le bon ton, directement dans Chantio.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="tarifs">
+  <div class="wrap">
+    <h2 class="t">Des tarifs simples</h2>
+    <p class="lead">Sans engagement. En formule annuelle, deux mois sont offerts.</p>
+    <div class="plans">
+      <div class="plan"><h3>Solo</h3><div class="price">19 € <small>HT / mois</small></div><p>Pour l'artisan qui travaille seul.</p><ul><li>1 utilisateur</li><li>Devis et factures illimités</li><li>Relances e-mail préparées</li><li>Assistant IA chantier</li></ul></div>
+      <div class="plan best"><h3>Équipe</h3><div class="price">49 € <small>HT / mois</small></div><p>Pour une petite équipe.</p><ul><li>Jusqu'à 5 comptes</li><li>Planning partagé</li><li>Tout de l'offre Solo</li></ul></div>
+      <div class="plan"><h3>Entreprise</h3><div class="price">99 € <small>HT / mois</small></div><p>Pour les entreprises structurées.</p><ul><li>Comptes illimités</li><li>Export comptable</li><li>Tout de l'offre Équipe</li></ul></div>
+    </div>
+    <p style="margin-top:28px"><a class="btn pri" href="/#abonnement">Choisir ma formule</a></p>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <h2 class="t">Questions fréquentes</h2>
+    <details><summary>À qui s'adresse Chantio ?</summary><p>Aux artisans et petites entreprises du bâtiment : plombiers, électriciens, maçons, peintres, plaquistes, menuisiers, entreprises de rénovation.</p></details>
+    <details><summary>Chantio est-il prêt pour la facture électronique ?</summary><p>Oui. Chantio prépare vos factures au format Factur-X (CII), avec les nouvelles mentions (SIREN du client, adresse de livraison, catégorie d'opération) et les statuts de cycle de vie des factures.</p></details>
+    <details><summary>Est-ce que ça marche sur téléphone ?</summary><p>Oui. Chantio s'utilise dans le navigateur, sur ordinateur, tablette et téléphone, sans installation.</p></details>
+    <details><summary>Comment payer mon abonnement ?</summary><p>Par carte bancaire, Apple Pay ou Google Pay, sur une page de paiement sécurisée. Chantio ne voit jamais vos numéros de carte.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Chantio — gestion de chantier pour artisans du BTP</span><a href="/">Ouvrir l'application</a></div>
+</footer>
+</body>
+</html>
