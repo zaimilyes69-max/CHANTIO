@@ -198,7 +198,7 @@
         <span class="small">Format CII, profil EN 16931 (base de Factur-X), à déposer sur votre plateforme agréée.</span>
       </div>
       <pre class="einv-xml" hidden></pre>`}
-    </section>`;
+    </section>${c.d.avoir?'':`<div class="pay-doc" data-doc="${esc(id)}"></div>`}`;
   }
 
   /* ---------- mentions imprimées ---------- */
