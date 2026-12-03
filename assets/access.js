@@ -24,7 +24,9 @@
     if (!u) return { ok: false, why: 'signedout' };
     // Administrateurs : accès complet sans abonnement. Le rôle se règle uniquement dans le tableau de bord
     // Clerk (Users → compte → Metadata → Public : {"role": "admin"}) : un client ne peut pas se le donner.
-    if (u.publicMetadata && u.publicMetadata.role === 'admin') return { ok: true, admin: true };
+    // « owner » (propriétaire, Jabir) est au-dessus de « admin » : mêmes accès, rang le plus haut
+    const role = u.publicMetadata && u.publicMetadata.role;
+    if (role === 'owner' || role === 'admin') return { ok: true, admin: true, owner: role === 'owner' };
     const sub = u.publicMetadata && u.publicMetadata.chantio;
     if (sub && ACTIVE.includes(sub.status)) return { ok: true, sub };
     // L'essai gratuit démarre sur Stripe (statut « trialing ») : sans abonnement, pas d'accès
@@ -95,7 +97,7 @@
   function statusLine(a) {
     if (a.unknown) return '';
     if (a.why === 'signedout') return `<div class="chantio-sub">Connectez-vous ou <a href="#compte/inscription">créez votre compte</a> avant de payer : l’abonnement sera rattaché à votre compte.</div>`;
-    if (a.admin) return `<div class="chantio-sub"><b>Compte administrateur</b> : accès complet à Chantio, sans abonnement.</div>`;
+    if (a.admin) return `<div class="chantio-sub"><b>${a.owner ? 'Propriétaire de Chantio' : 'Compte administrateur'}</b> : accès complet à Chantio, sans abonnement.</div>`;
     const s = a.sub;
     if (s && ACTIVE.includes(s.status)) {
       const end = s.periodEnd ? day(s.periodEnd) : '';

@@ -41,6 +41,8 @@ Ne mettez jamais de clé secrète (`sk-…`) dans les fichiers du dépôt.
 
 ## Administrateurs
 
+Deux rôles, du plus haut au plus bas : `owner` (propriétaire : Jabir) puis `admin`. Les deux ont accès à tout.
+
 Un administrateur a accès à tout Chantio (et à l'assistant IA) sans abonnement.
 Pour donner le rôle : tableau de bord Clerk → **Users** → choisir le compte → **Metadata** →
 **Public** → `{"role": "admin"}` → Save. Pour le retirer, supprimer la ligne `role`.
