@@ -97,7 +97,7 @@
   function statusLine(a) {
     if (a.unknown) return '';
     if (a.why === 'signedout') return `<div class="chantio-sub">Connectez-vous ou <a href="#compte/inscription">créez votre compte</a> avant de payer : l’abonnement sera rattaché à votre compte.</div>`;
-    if (a.admin) return `<div class="chantio-sub"><b>${a.owner ? 'Propriétaire de Chantio' : 'Compte administrateur'}</b> : accès complet à Chantio, sans abonnement.</div>`;
+    if (a.admin) return `<div class="chantio-sub"><b>${a.owner ? 'Propriétaire de Chantio' : 'Compte administrateur'}</b> : accès complet à Chantio, sans abonnement.${a.owner ? ' <a href="#gestion"><b>Ouvrir la page Gestion</b></a>' : ''}</div>`;
     const s = a.sub;
     if (s && ACTIVE.includes(s.status)) {
       const end = s.periodEnd ? day(s.periodEnd) : '';
