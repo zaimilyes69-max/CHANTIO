@@ -1,6 +1,8 @@
 // Chantio — page Gestion du propriétaire (fonction serveur Vercel)
 // GET  /api/admin                                   → liste des comptes et de leur abonnement
 // POST /api/admin { action:'set_role', userId, role } → role : 'admin' ou 'none'
+// POST /api/admin { action:'ban' | 'unban', userId }  → bloquer / débloquer la connexion du compte
+// POST /api/admin { action:'delete', userId }         → supprimer définitivement le compte
 //
 // Réservé au compte dont le rôle Clerk est « owner ». Le jeton de session Clerk est vérifié ici,
 // côté serveur : rien ne peut être contourné depuis le navigateur. Nécessite CLERK_SECRET_KEY.
@@ -9,6 +11,8 @@ const { verifySession, getUser } = require('../lib/clerk-auth');
 
 const CLERK = 'https://api.clerk.com/v1';
 const ROLES = ['admin', 'none'];
+const ACTIONS = ['set_role', 'ban', 'unban', 'delete'];
+const PROVIDERS = { oauth_google: 'Google', oauth_apple: 'Apple', oauth_microsoft: 'Microsoft' };
 
 async function clerk(path, opts = {}) {
   const r = await fetch(CLERK + path, {
@@ -43,8 +47,14 @@ function summary(u) {
     image: u.image_url || '',
     createdAt: u.created_at ? new Date(u.created_at).toISOString() : null,
     lastSignInAt: u.last_sign_in_at ? new Date(u.last_sign_in_at).toISOString() : null,
+    lastActiveAt: u.last_active_at ? new Date(u.last_active_at).toISOString() : null,
+    banned: !!u.banned,
+    via: [...new Set((u.external_accounts || []).map((a) => PROVIDERS[a.provider] || PROVIDERS[`oauth_${a.provider}`] || null).filter(Boolean))],
+    password: !!u.password_enabled,
     role: ['owner', 'admin'].includes(u.public_metadata?.role) ? u.public_metadata.role : null,
-    sub: sub ? { plan: sub.plan, cycle: sub.cycle, status: sub.status, periodEnd: sub.periodEnd, cancelAtPeriodEnd: !!sub.cancelAtPeriodEnd } : null,
+    sub: sub
+      ? { plan: sub.plan, cycle: sub.cycle, status: sub.status, periodEnd: sub.periodEnd, cancelAtPeriodEnd: !!sub.cancelAtPeriodEnd, customer: sub.customer || null, livemode: !!sub.livemode }
+      : null,
   };
 }
 
@@ -80,13 +90,24 @@ module.exports = async (req, res) => {
 
     if (req.method === 'POST') {
       const b = await readBody(req);
-      if (b.action !== 'set_role') return res.status(400).json({ error: 'action' });
-      if (!ROLES.includes(b.role) || typeof b.userId !== 'string' || !/^user_[\w]+$/.test(b.userId)) return res.status(400).json({ error: 'invalid' });
-      if (b.userId === me.id) return res.status(400).json({ error: 'self' }); // le propriétaire ne peut pas se rétrograder par erreur
-      const target = await clerk(`/users/${encodeURIComponent(b.userId)}`);
+      if (!ACTIONS.includes(b.action)) return res.status(400).json({ error: 'action' });
+      if (typeof b.userId !== 'string' || !/^user_[\w]+$/.test(b.userId)) return res.status(400).json({ error: 'invalid' });
+      if (b.action === 'set_role' && !ROLES.includes(b.role)) return res.status(400).json({ error: 'invalid' });
+      if (b.userId === me.id) return res.status(400).json({ error: 'self' }); // le propriétaire ne peut pas se viser lui-même par erreur
+      const id = encodeURIComponent(b.userId);
+      const target = await clerk(`/users/${id}`);
       if (target.public_metadata?.role === 'owner') return res.status(400).json({ error: 'owner' });
+
+      if (b.action === 'delete') {
+        await clerk(`/users/${id}`, { method: 'DELETE' });
+        return res.status(200).json({ deleted: b.userId });
+      }
+      if (b.action === 'ban' || b.action === 'unban') {
+        const updated = await clerk(`/users/${id}/${b.action}`, { method: 'POST' });
+        return res.status(200).json({ user: summary(updated) });
+      }
       // null supprime la clé « role » ; le reste des métadonnées (abonnement) est conservé
-      const updated = await clerk(`/users/${encodeURIComponent(b.userId)}/metadata`, {
+      const updated = await clerk(`/users/${id}/metadata`, {
         method: 'PATCH',
         body: JSON.stringify({ public_metadata: { role: b.role === 'admin' ? 'admin' : null } }),
       });
