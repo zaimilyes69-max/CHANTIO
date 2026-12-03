@@ -4,17 +4,17 @@
    ▼ À REMPLIR : collez ici vos liens de paiement Stripe (Payment Links) et, si vous acceptez
      le virement, votre IBAN. Un moyen sans lien/IBAN s'affiche comme « bientôt disponible ». */
 const PAY={
-  // Liens Stripe en MODE TEST (compte Stripe « Chantio », prix TTC, TVA 20 % incluse), avec essai gratuit de 2 jours :
-  // 0 € aujourd'hui, carte enregistrée, prélèvement automatique à la fin de l'essai sauf résiliation.
+  // Liens Stripe en MODE TEST du compte Stripe de Jabir (prix TTC, TVA 20 % incluse).
+  // Essai gratuit de 2 jours : à activer sur chacun de ces liens dans Stripe (« Inclure un essai gratuit »).
   // À remplacer par les liens du mode réel avant le lancement.
   links:{
-    solo:   {mois:'https://buy.stripe.com/test_cNi9AMclaeGK94a2Kg2cg00', an:'https://buy.stripe.com/test_8x27sEbh66ae3JQ5Ws2cg01'},
-    equipe: {mois:'https://buy.stripe.com/test_6oU8wIfxmgOS3JQ70w2cg02', an:'https://buy.stripe.com/test_5kQbIU2KAgOS6W25Ws2cg03'},
-    pro:    {mois:'https://buy.stripe.com/test_3cI5kw70Qbuyeou0C82cg04', an:'https://buy.stripe.com/test_8x23co70Q9mqcgmesY2cg05'}
+    solo:   {mois:'https://buy.stripe.com/test_6oU6oJ0r49jFblGcDHeIw06', an:'https://buy.stripe.com/test_4gMbJ3flYeDZ9dyfPTeIw07'},
+    equipe: {mois:'https://buy.stripe.com/test_dRmdRb3Dg8fBcpK9rveIw08', an:'https://buy.stripe.com/test_3cI28t8XAdzV3TeavzeIw09'},
+    pro:    {mois:'https://buy.stripe.com/test_aFa4gBddQanJgG00UZeIw0a', an:'https://buy.stripe.com/test_eVq7sN1v8fI361m337eIw0b'}
   },
   trialDays:2,
   // Espace client Stripe : le client y gère sa carte, ses factures et résilie quand il veut
-  portal:'https://billing.stripe.com/p/login/test_cNi9AMclaeGK94a2Kg2cg00',
+  portal:'', // lien de l'espace client Stripe de Jabir (Paramètres > Billing > Customer portal) à coller ici
   iban:'', bic:'', titulaire:''
 };
 

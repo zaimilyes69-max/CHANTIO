@@ -7,7 +7,7 @@
    on ne bloque jamais un artisan à cause d'une panne. */
 (() => {
   const TRIAL_DAYS = 2; // essai gratuit géré par Stripe (carte demandée, 0 € aujourd'hui)
-  const PORTAL = 'https://billing.stripe.com/p/login/test_cNi9AMclaeGK94a2Kg2cg00'; // espace client Stripe (résiliation)
+  const PORTAL = ''; // lien de l'espace client Stripe de Jabir (résiliation) à coller ici
   const ACTIVE = ['active', 'trialing', 'past_due']; // past_due : Stripe réessaie le paiement, on laisse l'accès
   const PLAN = { solo: 'Solo', equipe: 'Équipe', pro: 'Entreprise' };
   const isOpenRoute = () => /^#(abonnement|compte)(\/|$)/.test(location.hash) || location.hash.startsWith('#/');
@@ -96,7 +96,7 @@
     if (s && ACTIVE.includes(s.status)) {
       const end = s.periodEnd ? day(s.periodEnd) : '';
       if (s.status === 'past_due') return `<div class="chantio-sub warn"><b>Paiement en attente</b> pour votre formule ${esc(PLAN[s.plan] || s.plan)}. Stripe va réessayer : vérifiez votre moyen de paiement.</div>`;
-      const manage = ` <a href="${PORTAL}" target="_blank" rel="noopener">Gérer ou résilier</a>`;
+      const manage = PORTAL ? ` <a href="${PORTAL}" target="_blank" rel="noopener">Gérer ou résilier</a>` : '';
       if (s.status === 'trialing') {
         if (s.cancelAtPeriodEnd) return `<div class="chantio-sub">Essai gratuit <b>${esc(PLAN[s.plan] || s.plan)}</b> résilié : vous gardez l’accès${end ? ` jusqu’au ${end}` : ''}, rien ne sera prélevé.${manage}</div>`;
         return `<div class="chantio-sub">Essai gratuit en cours, formule <b>${esc(PLAN[s.plan] || s.plan)}</b>.${end ? ` Premier prélèvement le <b>${end}</b> si vous ne résiliez pas avant.` : ''}${manage}</div>`;
