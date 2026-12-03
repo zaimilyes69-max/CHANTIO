@@ -4,7 +4,10 @@
 // POST /api/assistant { mode: "rewrite", subject, body, tone } → { subject, body }
 // Erreurs : { error: "disabled" | "auth" | "rate_limited" | "refused" | "invalid_json" | "empty" }
 
+const { verifySession, getUser, hasAccess, takeQuota } = require('../lib/clerk-auth');
+
 const API = 'https://api.anthropic.com/v1/messages';
+const DAILY_LIMIT = Number(process.env.ASSISTANT_DAILY_LIMIT) || 60; // messages par compte et par jour
 const MODEL = process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-5';
 
 const GUARD = 'Tu es l’assistant intégré à Chantio, un logiciel de gestion pour artisans du BTP en France. ' +
@@ -46,12 +49,26 @@ async function claude({ system, messages, maxTokens }) {
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
-  const enabled = !!process.env.ANTHROPIC_API_KEY;
+  // Sans CLERK_SECRET_KEY, impossible de vérifier les comptes : l'assistant reste fermé (protège la facture Anthropic)
+  const enabled = !!process.env.ANTHROPIC_API_KEY && !!process.env.CLERK_SECRET_KEY;
 
   if (req.method === 'GET') return res.status(200).json({ enabled });
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
   if (!sameOrigin(req)) return res.status(403).json({ error: 'forbidden' });
   if (!enabled) return res.status(503).json({ error: 'disabled' });
+
+  // Réservé aux comptes connectés avec un abonnement actif (ou en essai), avec un plafond quotidien
+  try {
+    const token = (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
+    const userId = await verifySession(token);
+    if (!userId) return res.status(401).json({ error: 'forbidden' });
+    const user = await getUser(userId);
+    if (!hasAccess(user)) return res.status(402).json({ error: 'forbidden' });
+    if (!(await takeQuota(user, 'assistant', DAILY_LIMIT))) return res.status(429).json({ error: 'rate_limited' });
+  } catch (e) {
+    console.error('assistant auth', e.message);
+    return res.status(503).json({ error: 'disabled' });
+  }
 
   const b = await readBody(req);
   try {

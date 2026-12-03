@@ -148,6 +148,23 @@
     clerk.user.reload().then(apply, () => {});
   }
 
+  // L'assistant IA vérifie le compte côté serveur : on joint le jeton de session Clerk à ses appels
+  const origFetch = window.fetch.bind(window);
+  window.fetch = async (input, init) => {
+    try {
+      const url = typeof input === 'string' ? input : input && input.url;
+      if (url && new URL(url, location.href).pathname === '/api/assistant' && clerk && clerk.session) {
+        const token = await clerk.session.getToken();
+        if (token) {
+          const headers = new Headers((init && init.headers) || (typeof input !== 'string' && input.headers) || {});
+          headers.set('Authorization', `Bearer ${token}`);
+          init = { ...(init || {}), headers };
+        }
+      }
+    } catch {}
+    return origFetch(input, init);
+  };
+
   // Payer sans être connecté rendrait l'abonnement impossible à rattacher : on demande d'abord un compte
   document.addEventListener(
     'click',
