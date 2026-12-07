@@ -29,5 +29,18 @@
       ]
     }
   ],
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/((?!api/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "chantio-ivory.vercel.app"
+        }
+      ],
+      "destination": "https://chantio.xyz/$1",
+      "permanent": true
+    }
+  ]
 }

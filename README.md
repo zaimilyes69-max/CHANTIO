@@ -2,7 +2,7 @@
 
 Gestion de chantier pour artisans du BTP : clients, chantiers, devis, factures (avec facturation électronique), planning, abonnement et compte utilisateur.
 
-Site en ligne : https://chantio.xyz (aussi https://chantio-ivory.vercel.app)
+Site en ligne : https://chantio.xyz (l’adresse chantio-ivory.vercel.app redirige vers chantio.xyz, sauf /api)
 
 ## Comment c'est organisé
 
