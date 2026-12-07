@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://chantio-ivory.vercel.app/sitemap.xml
+Sitemap: https://chantio.xyz/sitemap.xml
