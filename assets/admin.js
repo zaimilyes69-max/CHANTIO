@@ -60,6 +60,8 @@
     if (d < 30) return `il y a ${Math.round(d)} j`;
     return `le ${day(iso)}`;
   };
+  // Les fonctions serveur tournent sur Vercel : si le site est servi ailleurs (ex. chantio.xyz via GitHub Pages), on les appelle là-bas.
+  const API = /(\.vercel\.app|localhost|127\.0\.0\.1)$/.test(location.hostname) ? '' : 'https://chantio-ivory.vercel.app';
   const isOwner = () => clerk?.user?.publicMetadata?.role === 'owner';
   const onPage = () => /^#gestion(\/|$)/.test(location.hash);
   const label = (u) => u.name || u.email || u.id;
@@ -186,7 +188,7 @@
 
   async function api(method, body) {
     const token = await clerk.session.getToken();
-    const r = await fetch('/api/admin', {
+    const r = await fetch(`${API}/api/admin`, {
       method,
       headers: { Authorization: `Bearer ${token}`, ...(body ? { 'Content-Type': 'application/json' } : {}) },
       body: body ? JSON.stringify(body) : undefined,

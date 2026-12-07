@@ -69,8 +69,20 @@ async function listUsers() {
   return all.map(summary);
 }
 
+// Le site peut aussi être servi ailleurs que sur Vercel (ex. chantio.xyz) : on autorise ces origines.
+const ORIGINS = ['https://chantio.xyz', 'https://www.chantio.xyz'];
+
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
+  const origin = req.headers.origin;
+  if (origin && ORIGINS.includes(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type');
+    res.setHeader('Access-Control-Max-Age', '600');
+    res.setHeader('Vary', 'Origin');
+  }
+  if (req.method === 'OPTIONS') return res.status(204).end();
   if (!process.env.CLERK_SECRET_KEY) return res.status(503).json({ error: 'not_configured' });
 
   let me;
