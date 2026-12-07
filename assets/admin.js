@@ -241,6 +241,10 @@
 
   const ACTS = {
     admin: (u) => ({ text: `Nommer ${label(u)} administrateur ? Il aura accès à tout Chantio sans abonnement.`, confirm: 'Nommer admin', run: () => act(u, { action: 'set_role', role: 'admin' }, 'Administrateur ajouté') }),
+    owner: (u) => ({
+      text: `Nommer ${label(u)} propriétaire ? Il aura les mêmes droits que vous : accès à cette page Gestion, nommer des administrateurs et des propriétaires, bloquer ou supprimer des comptes. Un propriétaire ne peut plus être modifié depuis le site (seulement depuis le tableau de bord Clerk). Tapez PROPRIETAIRE pour confirmer.`,
+      confirm: 'Nommer propriétaire', danger: true, typed: 'PROPRIETAIRE', run: () => act(u, { action: 'set_role', role: 'owner' }, 'Propriétaire ajouté'),
+    }),
     unadmin: (u) => ({ text: `Retirer le rôle d’administrateur à ${label(u)} ? Il aura besoin d’un abonnement pour utiliser Chantio.`, confirm: 'Retirer admin', danger: true, run: () => act(u, { action: 'set_role', role: 'none' }, 'Rôle d’administrateur retiré') }),
     ban: (u) => ({ text: `Bloquer ${label(u)} ? Il est déconnecté tout de suite et ne peut plus se connecter tant que vous ne le débloquez pas. Son abonnement Stripe, s’il en a un, continue : résiliez-le dans Stripe si besoin.`, confirm: 'Bloquer', danger: true, run: () => act(u, { action: 'ban' }, 'Compte bloqué') }),
     unban: (u) => ({ text: `Débloquer ${label(u)} ? Il pourra de nouveau se connecter.`, confirm: 'Débloquer', run: () => act(u, { action: 'unban' }, 'Compte débloqué') }),
@@ -303,9 +307,10 @@
     const locked = u.role === 'owner' || u.id === me;
     const b = busy === u.id ? 'disabled' : '';
     const actions = locked
-      ? '<p class="ad-note">C’est votre compte de propriétaire : il ne se modifie pas depuis cette page.</p>'
+      ? `<p class="ad-note">${u.id === me ? 'C’est votre compte de propriétaire' : 'C’est un compte propriétaire'} : il ne se modifie pas depuis cette page.</p>`
       : `<div class="ad-actions">
           ${u.role === 'admin' ? `<button class="danger" data-act="unadmin" ${b}>Retirer admin</button>` : `<button data-act="admin" ${b}>Nommer admin</button>`}
+          <button data-act="owner" ${b}>Nommer propriétaire</button>
           ${u.banned ? `<button data-act="unban" ${b}>Débloquer</button>` : `<button class="danger" data-act="ban" ${b}>Bloquer</button>`}
           <button class="danger fill" data-act="del" ${b}>Supprimer le compte</button>
         </div>`;

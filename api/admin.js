@@ -1,6 +1,7 @@
 // Chantio — page Gestion du propriétaire (fonction serveur Vercel)
 // GET  /api/admin                                   → liste des comptes et de leur abonnement
-// POST /api/admin { action:'set_role', userId, role } → role : 'admin' ou 'none'
+// POST /api/admin { action:'set_role', userId, role } → role : 'owner', 'admin' ou 'none'
+//   (un propriétaire ne peut pas être modifié depuis le site : pour retirer ce rôle, passer par le tableau de bord Clerk)
 // POST /api/admin { action:'ban' | 'unban', userId }  → bloquer / débloquer la connexion du compte
 // POST /api/admin { action:'delete', userId }         → supprimer définitivement le compte
 //
@@ -10,7 +11,7 @@
 const { verifySession, getUser } = require('../lib/clerk-auth');
 
 const CLERK = 'https://api.clerk.com/v1';
-const ROLES = ['admin', 'none'];
+const ROLES = ['owner', 'admin', 'none'];
 const ACTIONS = ['set_role', 'ban', 'unban', 'delete'];
 const PROVIDERS = { oauth_google: 'Google', oauth_apple: 'Apple', oauth_microsoft: 'Microsoft' };
 
@@ -121,7 +122,7 @@ module.exports = async (req, res) => {
       // null supprime la clé « role » ; le reste des métadonnées (abonnement) est conservé
       const updated = await clerk(`/users/${id}/metadata`, {
         method: 'PATCH',
-        body: JSON.stringify({ public_metadata: { role: b.role === 'admin' ? 'admin' : null } }),
+        body: JSON.stringify({ public_metadata: { role: b.role === 'none' ? null : b.role } }),
       });
       return res.status(200).json({ user: summary(updated) });
     }
