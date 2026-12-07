@@ -119,8 +119,10 @@
 
   // Adresse de support (redirigée vers les boîtes des fondateurs)
   const SUPPORT = 'contact@chantio.xyz';
-  const HELP_LOCK = `<p class="lk-help">Une question ? <a href="mailto:${SUPPORT}">${SUPPORT}</a></p>`;
-  const HELP_LINE = `<p class="chantio-help">Une question sur votre abonnement ? Écrivez-nous à <a href="mailto:${SUPPORT}">${SUPPORT}</a>.</p>`;
+  
+  const LEGAL = '<a href="/cgv" target="_blank" rel="noopener">CGV</a> · <a href="/confidentialite" target="_blank" rel="noopener">Confidentialité</a> · <a href="/mentions-legales" target="_blank" rel="noopener">Mentions légales</a>';
+  const HELP_LOCK = `<p class="lk-help">Une question ? <a href="mailto:${SUPPORT}">${SUPPORT}</a><br>${LEGAL}</p>`;
+  const HELP_LINE = `<p class="chantio-help">Une question sur votre abonnement ? Écrivez-nous à <a href="mailto:${SUPPORT}">${SUPPORT}</a>. ${LEGAL}</p>`;
 
   function apply() {
     const a = access();

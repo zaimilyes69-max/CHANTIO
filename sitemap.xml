@@ -2,4 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://chantio.xyz/presentation</loc><lastmod>2026-12-07</lastmod><priority>1.0</priority></url>
   <url><loc>https://chantio.xyz/</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
+  <url><loc>https://chantio.xyz/cgv</loc><lastmod>2026-12-07</lastmod><priority>0.3</priority></url>
+  <url><loc>https://chantio.xyz/mentions-legales</loc><lastmod>2026-12-07</lastmod><priority>0.3</priority></url>
+  <url><loc>https://chantio.xyz/confidentialite</loc><lastmod>2026-12-07</lastmod><priority>0.3</priority></url>
 </urlset>
