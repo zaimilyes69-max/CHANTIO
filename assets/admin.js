@@ -61,7 +61,7 @@
     return `le ${day(iso)}`;
   };
   // Les fonctions serveur tournent sur Vercel : si le site est servi ailleurs (ex. chantio.xyz via GitHub Pages), on les appelle là-bas.
-  const API = /(\.vercel\.app|localhost|127\.0\.0\.1)$/.test(location.hostname) ? '' : 'https://chantio-ivory.vercel.app';
+  const API = /(\.vercel\.app|chantio\.xyz|localhost|127\.0\.0\.1)$/.test(location.hostname) ? '' : 'https://chantio-ivory.vercel.app';
   const isOwner = () => clerk?.user?.publicMetadata?.role === 'owner';
   const onPage = () => /^#gestion(\/|$)/.test(location.hash);
   const label = (u) => u.name || u.email || u.id;
