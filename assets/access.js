@@ -47,6 +47,10 @@
   #chantio-lock p{margin:0 0 20px;color:var(--ink-2,#334155);font-size:15px;line-height:1.5}
   #chantio-lock .lk-btns{display:grid;gap:10px}
   #chantio-lock .lk-btns a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:10px;font-weight:700;text-decoration:none;border:1px solid var(--line-2,#d5dbe5);color:var(--ink,#0e1726);background:#fff}
+  #chantio-lock .lk-help{margin:16px 0 0;font-size:13px;color:var(--mute,#64748b)}
+  #chantio-lock .lk-help a{color:var(--blue,#1f4fd1);font-weight:600}
+  .chantio-help{margin:-6px 0 16px;font-size:13px;color:var(--mute,#64748b)}
+  .chantio-help a{color:var(--blue,#1f4fd1);font-weight:600}
   #chantio-lock .lk-btns a.pri{background:var(--blue,#1f4fd1);border-color:var(--blue,#1f4fd1);color:#fff}
   .chantio-sub{margin:0 0 16px;padding:12px 14px;border-radius:12px;background:var(--blue-wash,#eef3ff);color:var(--ink,#0e1726);font-size:14px;line-height:1.45}
   .chantio-sub.warn{background:#fffaeb;color:#7a2e0e}
@@ -113,11 +117,16 @@
     return `<div class="chantio-sub warn"><b>Abonnement terminé.</b> Choisissez une formule pour retrouver l’accès.</div>`;
   }
 
+  // Adresse de support (redirigée vers les boîtes des fondateurs)
+  const SUPPORT = 'contact@chantio.xyz';
+  const HELP_LOCK = `<p class="lk-help">Une question ? <a href="mailto:${SUPPORT}">${SUPPORT}</a></p>`;
+  const HELP_LINE = `<p class="chantio-help">Une question sur votre abonnement ? Écrivez-nous à <a href="mailto:${SUPPORT}">${SUPPORT}</a>.</p>`;
+
   function apply() {
     const a = access();
     const locked = !a.ok && !isOpenRoute();
     if (locked) {
-      const html = `<div class="lk"><div class="lk-ic">${ICON}</div>${lockContent(a)}</div>`;
+      const html = `<div class="lk"><div class="lk-ic">${ICON}</div>${lockContent(a)}${HELP_LOCK}</div>`;
       if (lock.dataset.html !== html) {
         lock.innerHTML = html;
         lock.dataset.html = html;
@@ -130,7 +139,7 @@
 
     const head = document.querySelector('.bill-head');
     if (head) {
-      const html = statusLine(a);
+      const html = statusLine(a) + HELP_LINE;
       let box = document.getElementById('chantio-sub');
       if (!html) box?.remove();
       else {
