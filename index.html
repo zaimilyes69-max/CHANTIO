@@ -249,6 +249,39 @@ header.top::before{content:"";position:absolute;inset:-40px;z-index:-2;opacity:.
 .final .cta{justify-content:center}
 footer .brand{display:block;width:84px;height:84px;border-radius:18px;background:url(/logo.png) center/cover;margin-bottom:8px}
 footer .wrap{align-items:flex-end}
+
+/* maison en vue éclatée */
+#maison{position:relative;height:330vh;padding:0;background:radial-gradient(ellipse 70% 60% at 65% 50%,#13306b,#0b1730 70%);color:#fff}
+#maison .mx-sticky{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:.85fr 1.15fr;gap:24px;align-items:center;padding-top:64px}
+#maison canvas{width:100%;height:min(78vh,640px);display:block}
+#maison h2{font-size:clamp(28px,3.8vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 22px;font-weight:800}
+#maison h2 em{font-style:normal;color:#8db8ff}
+.mx-caps{position:relative;min-height:150px}
+.mx-cap{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.mx-cap.on{opacity:1;transform:none}
+.mx-cap b{display:block;font-size:20px;margin-bottom:8px;color:#fff}
+.mx-cap p{margin:0;color:#c9d6ee;font-size:17px;max-width:40ch}
+.mx-dots{display:flex;gap:8px;margin-top:18px}
+.mx-dots i{width:28px;height:4px;border-radius:99px;background:#ffffff2e;transition:background-color .4s ease,width .4s ease}
+.mx-dots i.on{background:#5b8cff;width:44px}
+.mx-hint{margin-top:26px;font-size:13px;color:#9fb2d4;display:flex;align-items:center;gap:8px}
+.mx-hint::before{content:"";width:14px;height:22px;border:2px solid #9fb2d4;border-radius:8px;background:linear-gradient(#9fb2d4,#9fb2d4) center 5px/2px 5px no-repeat;animation:souris 1.6s ease-in-out infinite}
+@keyframes souris{50%{background-position:center 10px}}
+#maison.static{height:auto}
+#maison.static .mx-sticky{position:static;height:auto;padding:72px 24px}
+#maison.static .mx-caps{min-height:0}
+#maison.static .mx-cap{position:static;opacity:1;transform:none;margin-bottom:18px}
+#maison.static .mx-hint,#maison.static .mx-dots{display:none}
+@media (max-width:860px){
+  #maison{height:300vh}
+  #maison .mx-sticky{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:center;gap:0;padding-top:70px}
+  #maison .mx-text{order:2}
+  #maison canvas{height:46vh}
+  #maison h2{font-size:26px;margin-bottom:12px}
+  .mx-caps{min-height:118px}
+  .mx-cap p{font-size:15.5px}
+  .mx-hint{display:none}
+}
 /* apparitions au défilement (seulement si JavaScript est actif) */
 .js [data-r]{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0) * 90ms)}
 .js [data-r="left"]{transform:translateX(-36px)}
@@ -323,6 +356,22 @@ footer .wrap{align-items:flex-end}
       <div class="feat" data-r style="--d:1"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h3"/></svg></div><h3>Planning de la semaine</h3><p>Visites, interventions et rendez-vous sur un planning clair, partagé avec votre équipe.</p></div>
       <div class="feat" data-r style="--d:2"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 0 1 16 0v3H4zM12 7V3M8.5 8 7 4.5M15.5 8 17 4.5"/></svg></div><h3>Travail en équipe</h3><p>Invitez vos collègues : tout le monde voit les mêmes chantiers, devis et factures, sauvegardés en ligne et à jour en quelques secondes.</p></div>
     </div>
+  </div>
+</section>
+
+<section id="maison" aria-label="Vue éclatée d'une maison">
+  <div class="wrap mx-sticky">
+    <div class="mx-text">
+      <h2>Chaque chantier, <em>pièce par pièce</em></h2>
+      <div class="mx-caps">
+        <div class="mx-cap on"><b>Tout commence par un devis</b><p>Chaque poste, chaque matériau, chaque taux de TVA : vous chiffrez le chantier proprement, en quelques minutes.</p></div>
+        <div class="mx-cap"><b>Chaque pièce à sa place</b><p>Chantio range tout par chantier : documents, montants, planning et avancement. Vous voyez d'un coup d'œil ce qui reste à faire.</p></div>
+        <div class="mx-cap"><b>Et tout s'assemble</b><p>Le chantier terminé, la facture part en un clic et Chantio vous aide à relancer jusqu'au paiement.</p></div>
+      </div>
+      <div class="mx-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      <p class="mx-hint">Faites défiler pour décomposer la maison</p>
+    </div>
+    <canvas aria-hidden="true"></canvas>
   </div>
 </section>
 
@@ -418,5 +467,6 @@ footer .wrap{align-items:flex-end}
   document.querySelectorAll('.feat').forEach(function(f){f.addEventListener('mousemove',function(e){var r=f.getBoundingClientRect();f.style.setProperty('--mx',(e.clientX-r.left)+'px');f.style.setProperty('--my',(e.clientY-r.top)+'px')})});
 })();
 </script>
+<script src="/assets/maison.js?v=2" defer></script>
 </body>
 </html>
