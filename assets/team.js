@@ -100,6 +100,7 @@
           : [];
         const access = await teamAccess();
         state = { team, role: mine[0].role, members, invites, access };
+        if (lastLink && !invites.some((i) => lastLink.endsWith(i.code))) lastLink = ''; // lien utilisé ou annulé
         if (pendingCode()) dropCode(); // déjà dans une équipe : le lien n'a plus d'utilité
       }
     } catch (e) {
@@ -141,7 +142,7 @@
       }
       if (canCreate(m)) {
         return `<h2>Mon équipe</h2>
-          <p class="tm-lede">Travaillez à plusieurs sur le même Chantio : vos collègues voient et modifient les mêmes clients, chantiers, devis, factures et le même planning. Votre formule ${esc(PLAN[m.plan] || 'Entreprise')} inclut ${m.plan === 'equipe' ? '<b>5 comptes</b> (vous compris)' : '<b>des comptes illimités</b>'}.</p>
+          <p class="tm-lede">Travaillez à plusieurs sur le même Chantio : vos collègues voient et modifient les mêmes clients, chantiers, devis, factures et le même planning. ${m.role === 'owner' || m.role === 'admin' ? 'Votre compte administrateur permet <b>des comptes illimités</b>.' : `Votre formule ${esc(PLAN[m.plan] || 'Entreprise')} inclut ${m.plan === 'equipe' ? '<b>5 comptes</b> (vous compris)' : '<b>des comptes illimités</b>'}.`}</p>
           <form class="tm-form" data-tm-create><input name="name" maxlength="80" placeholder="Nom de l’équipe (ex. : votre entreprise)" value="${esc(defaultName())}" aria-label="Nom de l’équipe" required>
           <button type="submit" class="btn pri" ${busy ? 'disabled' : ''}>Créer mon équipe</button></form>
           <p class="small" style="margin-top:8px">Vos données actuelles deviennent celles de l’équipe.</p>${err}`;
@@ -301,6 +302,9 @@
   const root = document.getElementById('root');
   if (root) new MutationObserver(() => render()).observe(root, { childList: true, subtree: true });
   addEventListener('chantio-sync', () => { state = { loading: true }; load(); });
+  // La section se met à jour quand on ouvre Mon compte, puis toutes les 20 secondes tant qu'elle est affichée
+  addEventListener('hashchange', () => { if (/^#compte(\/|$)/.test(location.hash)) load(); });
+  setInterval(() => { if (!document.hidden && !busy && document.getElementById('chantio-team')) load(); }, 20000);
   const start = () => {
     if (!window.chantioAuth || !window.chantioSync) return setTimeout(start, 80);
     window.chantioAuth.ready().then((c) => {
