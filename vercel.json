@@ -32,6 +32,11 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/presentation",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/((?!api/).*)",
       "has": [
         {

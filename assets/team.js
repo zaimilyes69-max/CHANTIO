@@ -194,7 +194,7 @@
     } catch { return false; }
   };
   const inviteText = (l) => `Bonjour, je vous invite à rejoindre notre équipe sur Chantio, pour partager nos chantiers, devis et factures : ${l}`;
-  const linkOf = (code) => `${location.origin}/#equipe/${code}`;
+  const linkOf = (code) => `${location.origin}/app#equipe/${code}`;
 
   function render() {
     const auth = document.getElementById('auth');

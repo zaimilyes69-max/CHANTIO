@@ -8,7 +8,9 @@ Site en ligne : https://chantio.xyz (l’adresse chantio-ivory.vercel.app rediri
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | Page d'entrée, charge tous les scripts |
+| `index.html` | **Page d'accueil** (chantio.xyz) : présentation de Chantio, tarifs, FAQ. C'est la page que Google montre. Les anciennes adresses avec `#…` (ex. `/#compte`, liens d'invitation) sont renvoyées vers `/app` |
+| `app.html` | **L'application** (chantio.xyz/app), charge tous les scripts. Non indexée par Google (`noindex`) |
+| `og-image.png` | Image affichée quand on partage le lien (WhatsApp, Facebook, LinkedIn) |
 | `assets/app-7.js` | L'application (compilée) |
 | `assets/theme.css` | Design (couleurs, mobile, barre du bas) |
 | `assets/motion.css`, `assets/motion.js` | Animations |
