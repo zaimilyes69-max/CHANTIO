@@ -30,17 +30,86 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Chantio",
-  "applicationCategory": "BusinessApplication",
-  "operatingSystem": "Web, iOS, Android",
-  "inLanguage": "fr-FR",
-  "url": "https://chantio.xyz/",
-  "description": "Logiciel de gestion de chantier pour artisans du BTP : devis, factures électroniques, clients, chantiers, planning et relances.",
-  "offers": [
-    {"@type": "Offer", "name": "Solo", "price": "19", "priceCurrency": "EUR"},
-    {"@type": "Offer", "name": "Équipe", "price": "49", "priceCurrency": "EUR"},
-    {"@type": "Offer", "name": "Entreprise", "price": "99", "priceCurrency": "EUR"}
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://chantio.xyz/#entreprise",
+      "name": "Chantio",
+      "alternateName": "Chantio BTP",
+      "url": "https://chantio.xyz/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://chantio.xyz/logo.png",
+        "width": 600,
+        "height": 600
+      },
+      "image": "https://chantio.xyz/og-image.png",
+      "description": "Chantio édite un logiciel de devis, factures et gestion de chantier pour les artisans du bâtiment (BTP).",
+      "email": "contact@chantio.xyz",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bron",
+        "postalCode": "69500",
+        "addressCountry": "FR"
+      },
+      "areaServed": "FR",
+      "knowsAbout": [
+        "BTP",
+        "artisans du bâtiment",
+        "devis travaux",
+        "facturation électronique"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "service client",
+        "email": "contact@chantio.xyz",
+        "availableLanguage": "fr"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://chantio.xyz/#site",
+      "url": "https://chantio.xyz/",
+      "name": "Chantio",
+      "inLanguage": "fr-FR",
+      "publisher": {
+        "@id": "https://chantio.xyz/#entreprise"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Chantio",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web, iOS, Android",
+      "inLanguage": "fr-FR",
+      "url": "https://chantio.xyz/",
+      "description": "Logiciel de gestion de chantier pour artisans du BTP : devis, factures électroniques, clients, chantiers, planning et relances.",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Solo",
+          "price": "19",
+          "priceCurrency": "EUR"
+        },
+        {
+          "@type": "Offer",
+          "name": "Équipe",
+          "price": "49",
+          "priceCurrency": "EUR"
+        },
+        {
+          "@type": "Offer",
+          "name": "Entreprise",
+          "price": "99",
+          "priceCurrency": "EUR"
+        }
+      ],
+      "@id": "https://chantio.xyz/#logiciel",
+      "image": "https://chantio.xyz/og-image.png",
+      "publisher": {
+        "@id": "https://chantio.xyz/#entreprise"
+      }
+    }
   ]
 }
 </script>

@@ -10,6 +10,7 @@ Site en ligne : https://chantio.xyz (l’adresse chantio-ivory.vercel.app rediri
 |---|---|
 | `index.html` | **Page d'accueil** (chantio.xyz) : présentation de Chantio, tarifs, FAQ. C'est la page que Google montre. Les anciennes adresses avec `#…` (ex. `/#compte`, liens d'invitation) sont renvoyées vers `/app` |
 | `app.html` | **L'application** (chantio.xyz/app), charge tous les scripts. Non indexée par Google (`noindex`) |
+| `logo.png` | Logo carré 600×600, utilisé par Google (données structurées « Organization » dans `index.html`). Quand les pages LinkedIn/Facebook/Instagram de Chantio existent, ajouter leurs liens dans `"sameAs"` de ce bloc |
 | `og-image.png` | Image affichée quand on partage le lien (WhatsApp, Facebook, LinkedIn) |
 | `assets/app-7.js` | L'application (compilée) |
 | `assets/theme.css` | Design (couleurs, mobile, barre du bas) |
