@@ -20,6 +20,7 @@ Site en ligne : https://chantio.xyz (l’adresse chantio-ivory.vercel.app rediri
 | `api/stripe-webhook.js` | Reçoit les événements Stripe (paiement, renouvellement, résiliation) et écrit l'état de l'abonnement dans le compte Clerk |
 | `lib/clerk-auth.js` | Vérifie côté serveur le compte connecté (jeton Clerk), et l'abonnement |
 | `api/admin.js` + `assets/admin.js` | Page **Gestion** (`#gestion`, onglet visible seulement par les propriétaires) : comptes inscrits avec filtres, tri, recherche et export CSV ; fiche de chaque compte pour nommer un propriétaire, nommer ou retirer un administrateur, bloquer, débloquer ou supprimer |
+| `assets/sync.js` + `supabase.sql` | Sauvegarde en ligne : les données de chaque compte (clients, chantiers, devis, factures…) sont enregistrées dans la base **Supabase** (projet « chantio » de Jabir, table `chantio_data`, une ligne par compte). Chaque compte ne voit que ses données (Row Level Security + connexion Clerk). L'adresse et la clé publique sont dans `index.html` |
 | `assets/access.js` | Accès réservé : compte obligatoire + abonnement Stripe (essai gratuit de 2 jours géré par Stripe : 0 € puis prélèvement automatique, résiliable à tout moment) |
 
 ## Modifier le site
