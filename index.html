@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
 <script>
 // Anciennes adresses de l'appli (chantio.xyz/#compte, liens d'invitation #equipe/…, retours de paiement #abonnement…) : on les envoie vers /app
 (function(){var h=location.hash;if(h&&!/^#(fonctions|tarifs|faq)?$/.test(h))location.replace('/app'+h);})();
@@ -165,6 +166,109 @@ footer a{color:#ffffffd9}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 @media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:28px}.grid,.plans{grid-template-columns:1fr}.logo{width:160px;height:24px}.nav .btn.ghost{display:none}}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
+
+/* ===== Animations et habillage (page d'accueil) ===== */
+html{scroll-behavior:smooth;overflow-x:clip}
+body{overflow-x:clip}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#5b8cff,#8db8ff);z-index:60}
+.navbar{position:sticky;top:0;z-index:50;background:var(--navy);transition:background-color .3s ease,box-shadow .3s ease}
+.navbar.scrolled{background:#0b1730e6;backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);box-shadow:0 10px 30px -12px #00000080}
+.navbar .nav{transition:padding .3s ease}
+.navbar.scrolled .nav{padding-top:10px;padding-bottom:10px}
+.logo{width:250px;height:38px}
+header.top{position:relative;overflow:hidden;isolation:isolate}
+/* plan d'architecte en fond, qui glisse doucement */
+header.top::before{content:"";position:absolute;inset:-40px;z-index:-2;opacity:.5;
+  background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px),linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 70% at 70% 40%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 80% 70% at 70% 40%,#000 30%,transparent 75%);
+  animation:grid 40s linear infinite}
+@keyframes grid{to{transform:translate(120px,120px)}}
+.glow{position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none}
+.glow.g1{width:420px;height:420px;background:#2c5ce3;top:-120px;right:6%;animation:float1 14s ease-in-out infinite alternate}
+.glow.g2{width:320px;height:320px;background:#0ea5e9;bottom:-140px;left:10%;opacity:.3;animation:float2 18s ease-in-out infinite alternate}
+@keyframes float1{to{transform:translate(-80px,60px) scale(1.15)}}
+@keyframes float2{to{transform:translate(90px,-40px) scale(.9)}}
+.hero{position:relative}
+.hero h1 .w{display:inline-block;white-space:pre}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#8db8ff,#5b8cff 60%,#8db8ff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+/* carte du tableau de bord : flotte, s'incline avec la souris */
+.card-wrap{perspective:1200px}
+.card{transform-style:preserve-3d;will-change:transform;transition:transform .25s ease-out}
+.card .row{position:relative}
+.card .bar{height:6px;border-radius:99px;background:var(--panel);overflow:hidden;margin:2px 0 8px}
+.card .bar i{display:block;height:100%;width:72%;border-radius:inherit;background:linear-gradient(90deg,#2c5ce3,#5b8cff);transform-origin:0 50%}
+.card .bar-l{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:12px}
+/* bandeau des métiers */
+.metiers{background:#0f2147;color:#cdd8ee;border-top:1px solid #ffffff14;border-bottom:1px solid #ffffff14;overflow:hidden;padding:16px 0}
+.metiers .track{display:flex;width:max-content;animation:defile 38s linear infinite}
+.metiers:hover .track{animation-play-state:paused}
+.metiers span{font-weight:650;font-size:17px;padding:0 26px;white-space:nowrap;display:flex;align-items:center;gap:26px}
+.metiers span::after{content:"";width:7px;height:7px;border-radius:2px;background:#5b8cff;transform:rotate(45deg)}
+@keyframes defile{to{transform:translateX(-50%)}}
+/* fonctions */
+.grid{grid-template-columns:repeat(3,1fr)}
+.feat{position:relative;overflow:hidden;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease,border-color .3s ease}
+.feat::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .3s ease;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),#1f4fd114,transparent 70%);pointer-events:none}
+.feat:hover{transform:translateY(-6px);box-shadow:0 22px 40px -22px #0b173055;border-color:#c7d4ee}
+.feat:hover::before{opacity:1}
+.ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;margin-bottom:14px;background:#eaf0ff;color:var(--blue);transition:background-color .3s ease,color .3s ease,transform .3s ease}
+.feat:hover .ic{background:var(--blue);color:#fff;transform:rotate(-6deg) scale(1.06)}
+/* comment ça marche : la ligne se remplit au défilement */
+.steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:8px}
+.steps .rail{position:absolute;left:8%;right:8%;top:27px;height:3px;background:var(--line);border-radius:99px;overflow:hidden}
+.steps .rail i{display:block;height:100%;background:linear-gradient(90deg,#2c5ce3,#5b8cff);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.step{position:relative;text-align:center;padding:0 8px}
+.step .n{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;background:#fff;color:var(--blue);border:3px solid var(--line);transition:background-color .4s ease,color .4s ease,border-color .4s ease,transform .4s ease;position:relative;z-index:1}
+.step.on .n{background:var(--blue);color:#fff;border-color:var(--blue);transform:scale(1.08)}
+.step h3{margin:0 0 6px;font-size:18px}
+.step p{margin:0;color:var(--ink-2);font-size:15px}
+/* tarifs */
+.plan{transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease}
+.plan:hover{transform:translateY(-6px);box-shadow:0 24px 44px -24px #0b173055}
+.plan.best{position:relative;border:0;background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--a,0deg),#1f4fd1,#8db8ff,#1f4fd1,#5b8cff,#1f4fd1) border-box;border:2px solid transparent;animation:spin 6s linear infinite}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.badge{position:absolute;top:-12px;left:24px;background:var(--blue);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px}
+/* questions : ouverture douce */
+.faq details{transition:border-color .2s ease,box-shadow .2s ease}
+.faq details[open]{border-color:#c7d4ee;box-shadow:0 10px 26px -18px #0b173055}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:10px;height:10px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(45deg) translateY(-3px);transition:transform .25s ease;flex:0 0 auto}
+.faq details[open] summary::after{transform:rotate(225deg) translateY(-3px)}
+.faq details::details-content{block-size:0;overflow:hidden;transition:block-size .3s ease,content-visibility .3s allow-discrete}
+.faq details[open]::details-content{block-size:auto}
+@supports (interpolate-size:allow-keywords){:root{interpolate-size:allow-keywords}}
+/* appel final */
+.final{position:relative;overflow:hidden;background:linear-gradient(120deg,#0b1730,#163a85,#0b1730);background-size:220% 220%;animation:flow 14s ease infinite;color:#fff;text-align:center}
+@keyframes flow{50%{background-position:100% 50%}}
+.final h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.02em;margin:0 0 12px;font-weight:800}
+.final p{color:#ffffffcc;margin:0 auto 26px;max-width:52ch;font-size:18px}
+.final .cta{justify-content:center}
+footer .brand{display:block;width:84px;height:84px;border-radius:18px;background:url(/logo.png) center/cover;margin-bottom:8px}
+footer .wrap{align-items:flex-end}
+/* apparitions au défilement (seulement si JavaScript est actif) */
+.js [data-r]{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0) * 90ms)}
+.js [data-r="left"]{transform:translateX(-36px)}
+.js [data-r="right"]{transform:translateX(40px) rotate(2deg)}
+.js [data-r="zoom"]{transform:scale(.94)}
+.js [data-r].in{opacity:1;transform:none}
+.js .hero h1 .w{opacity:0;transform:translateY(.6em) rotate(3deg);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0) * 55ms + 100ms)}
+.js .hero.go h1 .w{opacity:1;transform:none}
+.js .card .row{opacity:0;transform:translateX(18px);transition:opacity .5s ease,transform .5s ease;transition-delay:calc(var(--d,0) * 160ms + 650ms)}
+.js .card.go .row{opacity:1;transform:none}
+.js .card .tag{transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--d,0) * 160ms + 900ms)}
+.js .card.go .tag{transform:scale(1)}
+.js .card .bar i{transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.7,.2,1) 1.4s}
+.js .card.go .bar i{transform:scaleX(1)}
+@media (max-width:860px){.grid,.plans{grid-template-columns:1fr}.nav .btn{min-height:42px;padding:0 16px;white-space:nowrap}.navbar .nav{gap:10px}.steps{grid-template-columns:1fr;gap:28px}.steps .rail{left:27px;right:auto;top:28px;bottom:28px;width:3px;height:auto}.steps .rail i{transform:scaleY(var(--p,0));transform-origin:50% 0;height:100%}.step{text-align:left;display:grid;grid-template-columns:56px 1fr;gap:4px 16px;padding:0}.step .n{margin:0;grid-row:span 2}.logo{width:190px;height:29px}.glow.g1{width:260px;height:260px}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js [data-r],.js .hero h1 .w,.js .card .row,.js .card .tag,.js .card .bar i{opacity:1!important;transform:none!important}
+  .steps .rail i{transform:none!important}
+}
 </style>
 <!-- Statistiques de visite et de performance Vercel (sans cookies) -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};</script>
@@ -172,70 +276,147 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body>
-<header class="top">
+<div class="progress" aria-hidden="true"></div>
+<div class="navbar">
   <div class="wrap nav">
     <a class="logo" href="/"><span>Chantio</span></a>
     <div class="cta"><a class="btn ghost" href="#tarifs">Tarifs</a><a class="btn pri" href="/app">Ouvrir Chantio</a></div>
   </div>
+</div>
+<header class="top">
+  <div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div>
   <div class="wrap hero">
     <div>
-      <h1>Chantio, le logiciel de chantier des artisans du bâtiment</h1>
-      <p>Devis, factures, suivi des chantiers, clients, planning et relances : tout votre administratif au même endroit, sur ordinateur et sur téléphone.</p>
-      <div class="cta"><a class="btn pri" href="/app#compte/inscription">Essayer Chantio</a><a class="btn ghost" href="#fonctions">Voir les fonctions</a></div>
-      <ul><li>Factures électroniques 2026</li><li>Relances clients</li><li>Pensé pour le mobile</li></ul>
+      <h1>Chantio, le logiciel de chantier des <em>artisans du bâtiment</em></h1>
+      <p data-r style="--d:6">Devis, factures, suivi des chantiers, clients, planning et relances : tout votre administratif au même endroit, sur ordinateur et sur téléphone.</p>
+      <div class="cta" data-r style="--d:8"><a class="btn pri" href="/app#compte/inscription">Essayer Chantio</a><a class="btn ghost" href="#fonctions">Voir les fonctions</a></div>
+      <ul data-r style="--d:10"><li>Factures électroniques 2026</li><li>Relances clients</li><li>Pensé pour le mobile</li></ul>
     </div>
-    <div class="card" aria-label="Exemple de tableau de bord">
-      <p class="card-t">Ce mois-ci</p>
-      <div class="row"><span>Facture F-2026-041 · Martin</span><span class="tag ok">Payée</span></div>
-      <div class="row"><span>Devis D-2026-057 · Rénovation SDB</span><span class="tag wait">Envoyé</span></div>
-      <div class="row"><span>Facture F-2026-038 · Dupont</span><span class="tag late">En retard</span></div>
-      <div class="row"><span>Reste à encaisser</span><b>4 860 €</b></div>
+    <div class="card-wrap" data-r="right" style="--d:3">
+      <div class="card" aria-label="Exemple de tableau de bord">
+        <p class="card-t">Ce mois-ci</p>
+        <div class="row" style="--d:0"><span>Facture F-2026-041 · Martin</span><span class="tag ok" style="--d:0">Payée</span></div>
+        <div class="row" style="--d:1"><span>Devis D-2026-057 · Rénovation SDB</span><span class="tag wait" style="--d:1">Envoyé</span></div>
+        <div class="row" style="--d:2"><span>Facture F-2026-038 · Dupont</span><span class="tag late" style="--d:2">En retard</span></div>
+        <div class="row" style="--d:3"><span>Reste à encaisser</span><b data-count="4860">4 860 €</b></div>
+        <div class="bar-l"><span>Chantier Rénovation SDB</span><span>72 %</span></div>
+        <div class="bar"><i></i></div>
+      </div>
     </div>
   </div>
 </header>
 
+<div class="metiers" aria-label="Pour tous les métiers du bâtiment">
+  <div class="track"><span>Plombiers</span><span>Électriciens</span><span>Maçons</span><span>Peintres</span><span>Plaquistes</span><span>Menuisiers</span><span>Carreleurs</span><span>Couvreurs</span><span>Chauffagistes</span><span>Entreprises de rénovation</span><span>Plombiers</span><span>Électriciens</span><span>Maçons</span><span>Peintres</span><span>Plaquistes</span><span>Menuisiers</span><span>Carreleurs</span><span>Couvreurs</span><span>Chauffagistes</span><span>Entreprises de rénovation</span></div>
+</div>
+
 <main>
 <section id="fonctions">
   <div class="wrap">
-    <h2 class="t">Tout ce qu'il faut pour gérer vos chantiers</h2>
-    <p class="lead">Chantio remplace les tableurs, les carnets et les relances oubliées. Vous saisissez une fois, Chantio s'occupe du reste.</p>
+    <h2 class="t" data-r>Tout ce qu'il faut pour gérer vos chantiers</h2>
+    <p class="lead" data-r style="--d:1">Chantio remplace les tableurs, les carnets et les relances oubliées. Vous saisissez une fois, Chantio s'occupe du reste.</p>
     <div class="grid">
-      <div class="feat"><h3>Devis en quelques minutes</h3><p>Lignes, unités, TVA à 5,5 %, 10 % ou 20 % : vos devis sont propres et prêts à envoyer, puis transformés en facture d'un clic.</p></div>
-      <div class="feat"><h3>Factures électroniques</h3><p>Préparez la réforme : export au format Factur-X (CII), nouvelles mentions obligatoires et suivi des statuts (déposée, rejetée, encaissée).</p></div>
-      <div class="feat"><h3>Suivi des chantiers</h3><p>Avancement, montants, documents : chaque chantier a sa fiche, et vous voyez d'un coup d'œil ce qui reste à faire et à encaisser.</p></div>
-      <div class="feat"><h3>Clients et relances</h3><p>Votre carnet de clients et des e-mails de relance préparés pour les factures en retard. Fini les impayés oubliés.</p></div>
-      <div class="feat"><h3>Planning de la semaine</h3><p>Visites, interventions et rendez-vous sur un planning clair, partagé avec votre équipe.</p></div>
+      <div class="feat" data-r style="--d:0"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><h3>Devis en quelques minutes</h3><p>Lignes, unités, TVA à 5,5 %, 10 % ou 20 % : vos devis sont propres et prêts à envoyer, puis transformés en facture d'un clic.</p></div>
+      <div class="feat" data-r style="--d:1"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg></div><h3>Factures électroniques</h3><p>Préparez la réforme : export au format Factur-X (CII), nouvelles mentions obligatoires et suivi des statuts (déposée, rejetée, encaissée).</p></div>
+      <div class="feat" data-r style="--d:2"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg></div><h3>Suivi des chantiers</h3><p>Avancement, montants, documents : chaque chantier a sa fiche, et vous voyez d'un coup d'œil ce qui reste à faire et à encaisser.</p></div>
+      <div class="feat" data-r style="--d:0"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg></div><h3>Clients et relances</h3><p>Votre carnet de clients et des e-mails de relance préparés pour les factures en retard. Fini les impayés oubliés.</p></div>
+      <div class="feat" data-r style="--d:1"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h3"/></svg></div><h3>Planning de la semaine</h3><p>Visites, interventions et rendez-vous sur un planning clair, partagé avec votre équipe.</p></div>
+      <div class="feat" data-r style="--d:2"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 0 1 16 0v3H4zM12 7V3M8.5 8 7 4.5M15.5 8 17 4.5"/></svg></div><h3>Travail en équipe</h3><p>Invitez vos collègues : tout le monde voit les mêmes chantiers, devis et factures, sauvegardés en ligne et à jour en quelques secondes.</p></div>
     </div>
   </div>
 </section>
 
-<section class="alt" id="tarifs">
+<section class="alt" id="etapes">
   <div class="wrap">
-    <h2 class="t">Des tarifs simples</h2>
-    <p class="lead"><b>Essai gratuit de 2 jours</b> : 0 € aujourd'hui, résiliable à tout moment. Sans engagement ; en formule annuelle, deux mois sont offerts. TVA non applicable, art. 293 B du CGI.</p>
+    <h2 class="t" data-r>Prêt en 3 étapes</h2>
+    <p class="lead" data-r style="--d:1">Pas d'installation, pas de formation : vous commencez depuis votre téléphone ou votre ordinateur.</p>
+    <div class="steps">
+      <div class="rail" aria-hidden="true"><i></i></div>
+      <div class="step" data-r style="--d:0"><div class="n">1</div><h3>Créez votre compte</h3><p>Avec votre e-mail ou votre compte Google, Apple ou Microsoft, puis renseignez votre entreprise.</p></div>
+      <div class="step" data-r style="--d:2"><div class="n">2</div><h3>Faites votre premier devis</h3><p>Ajoutez le client, les lignes et la TVA : le devis est prêt à envoyer en quelques minutes.</p></div>
+      <div class="step" data-r style="--d:4"><div class="n">3</div><h3>Facturez et encaissez</h3><p>Le devis signé devient une facture d'un clic, et Chantio vous aide à relancer les retards.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="tarifs">
+  <div class="wrap">
+    <h2 class="t" data-r>Des tarifs simples</h2>
+    <p class="lead" data-r style="--d:1"><b>Essai gratuit de 2 jours</b> : 0 € aujourd'hui, résiliable à tout moment. Sans engagement ; en formule annuelle, deux mois sont offerts. TVA non applicable, art. 293 B du CGI.</p>
     <div class="plans">
-      <div class="plan"><h3>Solo</h3><div class="price">19 € <small>/ mois</small></div><p>Pour l'artisan qui travaille seul.</p><ul><li>1 utilisateur</li><li>Devis et factures illimités</li><li>Relances e-mail préparées</li></ul></div>
-      <div class="plan best"><h3>Équipe</h3><div class="price">49 € <small>/ mois</small></div><p>Pour une petite équipe.</p><ul><li>Jusqu'à 5 comptes</li><li>Données et planning partagés</li><li>Tout de l'offre Solo</li></ul></div>
-      <div class="plan"><h3>Entreprise</h3><div class="price">99 € <small>/ mois</small></div><p>Pour les entreprises structurées.</p><ul><li>Comptes illimités</li><li>Export comptable (bientôt)</li><li>Tout de l'offre Équipe</li></ul></div>
+      <div class="plan" data-r style="--d:0"><h3>Solo</h3><div class="price"><span data-count="19">19</span> € <small>/ mois</small></div><p>Pour l'artisan qui travaille seul.</p><ul><li>1 utilisateur</li><li>Devis et factures illimités</li><li>Relances e-mail préparées</li></ul></div>
+      <div class="plan best" data-r style="--d:1"><span class="badge">Recommandé</span><h3>Équipe</h3><div class="price"><span data-count="49">49</span> € <small>/ mois</small></div><p>Pour une petite équipe.</p><ul><li>Jusqu'à 5 comptes</li><li>Données et planning partagés</li><li>Tout de l'offre Solo</li></ul></div>
+      <div class="plan" data-r style="--d:2"><h3>Entreprise</h3><div class="price"><span data-count="99">99</span> € <small>/ mois</small></div><p>Pour les entreprises structurées.</p><ul><li>Comptes illimités</li><li>Export comptable (bientôt)</li><li>Tout de l'offre Équipe</li></ul></div>
     </div>
-    <p style="margin-top:28px"><a class="btn pri" href="/app#abonnement">Essayer 2 jours gratuits</a></p>
   </div>
 </section>
 
-<section class="faq">
+<section class="faq alt">
   <div class="wrap">
-    <h2 class="t">Questions fréquentes</h2>
-    <details><summary>À qui s'adresse Chantio ?</summary><p>Aux artisans et petites entreprises du bâtiment : plombiers, électriciens, maçons, peintres, plaquistes, menuisiers, entreprises de rénovation.</p></details>
-    <details><summary>Chantio est-il prêt pour la facture électronique ?</summary><p>Oui. Chantio prépare vos factures au format Factur-X (CII), avec les nouvelles mentions (SIREN du client, adresse de livraison, catégorie d'opération) et les statuts de cycle de vie des factures.</p></details>
-    <details><summary>Est-ce que ça marche sur téléphone ?</summary><p>Oui. Chantio s'utilise dans le navigateur, sur ordinateur, tablette et téléphone, sans installation.</p></details>
-    <details><summary>Comment fonctionne l'essai gratuit ?</summary><p>Vous choisissez une formule et enregistrez votre carte : rien n'est prélevé pendant 2 jours. Vous pouvez résilier à tout moment pendant l'essai sans rien payer. Sinon, l'abonnement démarre automatiquement à la fin des 2 jours.</p></details>
-    <details><summary>Comment payer mon abonnement ?</summary><p>Par carte bancaire, Apple Pay ou Google Pay, sur une page de paiement sécurisée. Chantio ne voit jamais vos numéros de carte.</p></details>
+    <h2 class="t" data-r>Questions fréquentes</h2>
+    <details data-r><summary>À qui s'adresse Chantio ?</summary><p>Aux artisans et petites entreprises du bâtiment : plombiers, électriciens, maçons, peintres, plaquistes, menuisiers, entreprises de rénovation.</p></details>
+    <details data-r style="--d:1"><summary>Chantio est-il prêt pour la facture électronique ?</summary><p>Oui. Chantio prépare vos factures au format Factur-X (CII), avec les nouvelles mentions (SIREN du client, adresse de livraison, catégorie d'opération) et les statuts de cycle de vie des factures.</p></details>
+    <details data-r style="--d:2"><summary>Est-ce que ça marche sur téléphone ?</summary><p>Oui. Chantio s'utilise dans le navigateur, sur ordinateur, tablette et téléphone, sans installation.</p></details>
+    <details data-r style="--d:3"><summary>Mes données sont-elles sauvegardées ?</summary><p>Oui. Vos clients, chantiers, devis et factures sont sauvegardés en ligne et liés à votre compte : vous les retrouvez sur tous vos appareils, même si vous changez de téléphone.</p></details>
+    <details data-r style="--d:4"><summary>Comment fonctionne l'essai gratuit ?</summary><p>Vous choisissez une formule et enregistrez votre carte : rien n'est prélevé pendant 2 jours. Vous pouvez résilier à tout moment pendant l'essai sans rien payer. Sinon, l'abonnement démarre automatiquement à la fin des 2 jours.</p></details>
+    <details data-r style="--d:5"><summary>Comment payer mon abonnement ?</summary><p>Par carte bancaire, Apple Pay ou Google Pay, sur une page de paiement sécurisée. Chantio ne voit jamais vos numéros de carte.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 data-r>Moins de paperasse, plus de chantiers.</h2>
+    <p data-r style="--d:1">Essayez Chantio gratuitement pendant 2 jours : 0 € aujourd'hui, résiliable à tout moment.</p>
+    <div class="cta" data-r="zoom" style="--d:2"><a class="btn pri" href="/app#compte/inscription">Essayer Chantio</a><a class="btn ghost" href="#tarifs">Voir les tarifs</a></div>
   </div>
 </section>
 </main>
 
 <footer>
-  <div class="wrap"><span>© 2026 Chantio — gestion de chantier pour artisans du BTP</span><span><a href="/mentions-legales">Mentions légales</a> · <a href="/cgv">CGV</a> · <a href="/confidentialite">Confidentialité</a> · <a href="mailto:contact@chantio.xyz">contact@chantio.xyz</a> · <a href="/app">Ouvrir l'application</a></span></div>
+  <div class="wrap"><span><a class="brand" href="/" aria-label="Chantio, accueil"></a>© 2026 Chantio — gestion de chantier pour artisans du BTP</span><span><a href="/mentions-legales">Mentions légales</a> · <a href="/cgv">CGV</a> · <a href="/confidentialite">Confidentialité</a> · <a href="mailto:contact@chantio.xyz">contact@chantio.xyz</a> · <a href="/app">Ouvrir l'application</a></span></div>
 </footer>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Titre : mot par mot
+  var h1=document.querySelector('.hero h1'),n=0;
+  (function split(el){[].slice.call(el.childNodes).forEach(function(c){
+    if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}var s=document.createElement('span');s.className='w';s.style.setProperty('--d',n++);s.textContent=t;f.appendChild(s)});c.replaceWith(f)}
+    else if(c.nodeType===1)split(c)})})(h1);
+  var hero=document.querySelector('.hero'),card=document.querySelector('.card');
+  requestAnimationFrame(function(){hero.classList.add('go');setTimeout(function(){card.classList.add('go')},200)});
+
+  // Chiffres qui défilent
+  function count(el){var to=+el.dataset.count,euro=/€/.test(el.textContent),t0=null,dur=1400;
+    if(reduce)return;
+    function step(t){t0=t0||t;var k=Math.min(1,(t-t0)/dur),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=v.toLocaleString('fr-FR')+(euro?' €':'');if(k<1)requestAnimationFrame(step)}
+    requestAnimationFrame(step)}
+
+  // Apparitions au défilement
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');
+    e.target.querySelectorAll('[data-count]').forEach(count);io.unobserve(e.target)})},{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('[data-r]').forEach(function(el){io.observe(el)});
+  setTimeout(function(){count(document.querySelector('.card [data-count]'))},1500);
+
+  // Barre de progression, barre du haut, étapes, parallaxe de la carte
+  var prog=document.querySelector('.progress'),nav=document.querySelector('.navbar'),steps=document.querySelector('.steps'),
+      rail=steps.querySelector('.rail'),items=steps.querySelectorAll('.step'),cw=document.querySelector('.card-wrap'),ticking=false;
+  function onScroll(){ticking=false;var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+    prog.style.transform='scaleX('+(h>0?y/h:0)+')';nav.classList.toggle('scrolled',y>10);
+    var r=steps.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.75-r.top)/(r.height+innerHeight*.15)));
+    rail.style.setProperty('--p',p.toFixed(3));items.forEach(function(it,i){it.classList.toggle('on',p>=i/(items.length-1)-.02)});
+    if(!reduce&&y<innerHeight)cw.style.transform='translateY('+(y*-.08).toFixed(1)+'px)'}
+  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+
+  if(reduce)return;
+  // Carte qui flotte et s'incline avec la souris
+  var mx=0,my=0,t0=performance.now();
+  if(matchMedia('(hover:hover)').matches){hero.addEventListener('mousemove',function(e){var r=card.getBoundingClientRect();mx=(e.clientX-(r.left+r.width/2))/r.width;my=(e.clientY-(r.top+r.height/2))/r.height});hero.addEventListener('mouseleave',function(){mx=my=0})}
+  (function loop(t){var f=Math.sin((t-t0)/1100)*6;card.style.transform='translateY('+f.toFixed(1)+'px) rotateX('+(-my*8).toFixed(2)+'deg) rotateY('+(mx*10).toFixed(2)+'deg)';requestAnimationFrame(loop)})(t0);
+  // Lumière qui suit la souris sur les cartes de fonctions
+  document.querySelectorAll('.feat').forEach(function(f){f.addEventListener('mousemove',function(e){var r=f.getBoundingClientRect();f.style.setProperty('--mx',(e.clientX-r.left)+'px');f.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+})();
+</script>
 </body>
 </html>
