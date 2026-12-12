@@ -22,8 +22,8 @@ const PAY={
   const root=document.getElementById('root');if(!root)return;
   const PLANS=[
     {id:'solo',name:'Solo',m:19,who:'Pour l’artisan qui travaille seul',feat:['1 utilisateur','Devis et factures illimités','Relances e-mail préparées']},
-    {id:'equipe',name:'Équipe',m:49,who:'Pour une petite équipe',feat:['Jusqu’à 5 comptes','Planning partagé','Tout de l’offre Solo'],best:true},
-    {id:'pro',name:'Entreprise',m:99,who:'Pour les entreprises structurées',feat:['Comptes illimités','Export comptable','Tout de l’offre Équipe']}
+    {id:'equipe',name:'Équipe',m:49,who:'Pour une petite équipe',feat:['Jusqu’à 5 comptes (bientôt)','Planning partagé (bientôt)','Tout de l’offre Solo'],best:true},
+    {id:'pro',name:'Entreprise',m:99,who:'Pour les entreprises structurées',feat:['Comptes illimités (bientôt)','Export comptable (bientôt)','Tout de l’offre Équipe']}
   ];
   const METHODS=[
     {id:'carte',name:'Carte bancaire',sub:'CB, Visa, Mastercard',icon:'<rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/>'},
