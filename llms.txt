@@ -1,0 +1,32 @@
+# Chantio
+
+> Chantio est un logiciel en ligne de devis, factures et gestion de chantier pour les artisans et petites entreprises du bâtiment (BTP) en France : plombiers, électriciens, maçons, peintres, plaquistes, menuisiers, carreleurs, couvreurs, chauffagistes et entreprises de rénovation. Il fonctionne dans le navigateur, sur ordinateur, tablette et téléphone, sans installation.
+
+Chantio regroupe au même endroit les devis (TVA à 5,5 %, 10 % ou 20 %), les factures électroniques au format Factur-X (CII), le suivi des chantiers, le carnet de clients, le planning et les relances des factures en retard. Les données sont sauvegardées en ligne et liées au compte. Les formules Équipe et Entreprise permettent de travailler à plusieurs sur les mêmes chantiers, devis et factures.
+
+Éditeur : Chantio, micro-entreprise basée à Bron (69), France. Contact : contact@chantio.xyz.
+
+## Pages principales
+
+- [Présentation de Chantio](https://chantio.xyz/) : fonctions, étapes pour commencer, tarifs et questions fréquentes
+- [Tarifs détaillés (texte)](https://chantio.xyz/pricing.md) : prix mensuels et annuels, contenu de chaque formule, essai gratuit
+- [Conditions générales de vente](https://chantio.xyz/cgv) : formules, prix, essai, paiement, résiliation
+- [Mentions légales](https://chantio.xyz/mentions-legales)
+- [Confidentialité](https://chantio.xyz/confidentialite) : données collectées, prestataires, droits RGPD
+
+## Fonctions
+
+- Devis : lignes, unités, TVA à 5,5 %, 10 % ou 20 %, transformation du devis en facture en un clic
+- Factures électroniques : export Factur-X (CII), mentions obligatoires de la réforme (SIREN du client, adresse de livraison, catégorie d'opération), suivi des statuts (déposée, rejetée, encaissée)
+- Suivi des chantiers : avancement, montants, documents par chantier
+- Clients et relances : carnet de clients, e-mails de relance préparés pour les factures en retard
+- Planning de la semaine : visites, interventions et rendez-vous, partagé avec l'équipe
+- Travail en équipe : invitation de collègues par lien, données partagées et synchronisées en quelques secondes (formules Équipe et Entreprise)
+- Sauvegarde en ligne : données liées au compte, disponibles sur tous les appareils
+
+## Tarifs (résumé, décembre 2026)
+
+- Solo : 19 € par mois ou 190 € par an, 1 utilisateur
+- Équipe : 49 € par mois ou 490 € par an, jusqu'à 5 comptes
+- Entreprise : 99 € par mois ou 990 € par an, comptes illimités
+- Essai gratuit de 2 jours, sans engagement. TVA non applicable (article 293 B du CGI) : les prix indiqués sont les montants payés.

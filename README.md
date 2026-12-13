@@ -12,6 +12,7 @@ Site en ligne : https://chantio.xyz (l’adresse chantio-ivory.vercel.app rediri
 | `app.html` | **L'application** (chantio.xyz/app), charge tous les scripts. Non indexée par Google (`noindex`) |
 | `logo.png` | Logo carré 600×600, utilisé par Google (données structurées « Organization » dans `index.html`). Quand les pages LinkedIn/Facebook/Instagram de Chantio existent, ajouter leurs liens dans `"sameAs"` de ce bloc |
 | `assets/maison.js` | Page d'accueil, section « Chaque chantier, pièce par pièce » : maison 3D filaire qui se décompose puis se réassemble au défilement (même modèle que `assets/holo.js`) |
+| `llms.txt` + `pricing.md` | Résumé de Chantio et tarifs en texte simple, lus par les IA (ChatGPT, Perplexity, Claude…). **À mettre à jour à chaque changement de prix ou de formule**, comme la page d'accueil et les CGV |
 | `og-image.png` | Image affichée quand on partage le lien (WhatsApp, Facebook, LinkedIn) |
 | `assets/app-7.js` | L'application (compilée) |
 | `assets/theme.css` | Design (couleurs, mobile, barre du bas) |
