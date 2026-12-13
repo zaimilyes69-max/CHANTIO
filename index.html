@@ -5,7 +5,7 @@
 <script>document.documentElement.classList.add("js")</script>
 <script>
 // Anciennes adresses de l'appli (chantio.xyz/#compte, liens d'invitation #equipe/…, retours de paiement #abonnement…) : on les envoie vers /app
-(function(){var h=location.hash;if(h&&!/^#(fonctions|tarifs|faq)?$/.test(h))location.replace('/app'+h);})();
+(function(){var h=location.hash;if(h&&!/^#(fonctions|maison|etapes|tarifs|faq|contenu)?$/.test(h))location.replace('/app'+h);})();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Logiciel de devis et factures pour artisans du BTP | Chantio</title>
@@ -173,8 +173,6 @@ body{overflow-x:clip}
 .progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#5b8cff,#8db8ff);z-index:60}
 .navbar{position:sticky;top:0;z-index:50;background:var(--navy);transition:background-color .3s ease,box-shadow .3s ease}
 .navbar.scrolled{background:#0b1730e6;backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);box-shadow:0 10px 30px -12px #00000080}
-.navbar .nav{transition:padding .3s ease}
-.navbar.scrolled .nav{padding-top:10px;padding-bottom:10px}
 .logo{width:250px;height:38px}
 header.top{position:relative;overflow:hidden;isolation:isolate}
 /* plan d'architecte en fond, qui glisse doucement */
@@ -250,6 +248,17 @@ header.top::before{content:"";position:absolute;inset:-40px;z-index:-2;opacity:.
 footer .brand{display:block;width:84px;height:84px;border-radius:18px;background:url(/logo.png) center/cover;margin-bottom:8px}
 footer .wrap{align-items:flex-end}
 
+/* accessibilité */
+html{-webkit-tap-highlight-color:#1f4fd133;touch-action:manipulation}
+section[id],main{scroll-margin-top:76px}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:3px solid #8db8ff;outline-offset:3px;border-radius:12px}
+.faq summary:focus-visible{border-radius:8px}
+.skip{position:absolute;left:12px;top:-60px;z-index:70;background:#fff;color:var(--ink);padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none;transition:transform .2s ease}
+.skip:focus{transform:translateY(72px)}
+.metiers:focus-within .track{animation-play-state:paused}
+.metiers.pause .track{animation-play-state:paused}
 /* maison en vue éclatée */
 #maison{position:relative;height:330vh;padding:0;background:radial-gradient(ellipse 70% 60% at 65% 50%,#13306b,#0b1730 70%);color:#fff}
 #maison .mx-sticky{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:.85fr 1.15fr;gap:24px;align-items:center;padding-top:64px}
@@ -309,6 +318,7 @@ footer .wrap{align-items:flex-end}
 <script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body>
+<a class="skip" href="#contenu">Aller au contenu</a>
 <div class="progress" aria-hidden="true"></div>
 <div class="navbar">
   <div class="wrap nav">
@@ -326,32 +336,32 @@ footer .wrap{align-items:flex-end}
       <ul data-r style="--d:10"><li>Factures électroniques 2026</li><li>Relances clients</li><li>Pensé pour le mobile</li></ul>
     </div>
     <div class="card-wrap" data-r="right" style="--d:3">
-      <div class="card" aria-label="Exemple de tableau de bord">
+      <div class="card" role="figure" aria-label="Exemple de tableau de bord Chantio">
         <p class="card-t">Ce mois-ci</p>
         <div class="row" style="--d:0"><span>Facture F-2026-041 · Martin</span><span class="tag ok" style="--d:0">Payée</span></div>
         <div class="row" style="--d:1"><span>Devis D-2026-057 · Rénovation SDB</span><span class="tag wait" style="--d:1">Envoyé</span></div>
         <div class="row" style="--d:2"><span>Facture F-2026-038 · Dupont</span><span class="tag late" style="--d:2">En retard</span></div>
-        <div class="row" style="--d:3"><span>Reste à encaisser</span><b data-count="4860">4 860 €</b></div>
-        <div class="bar-l"><span>Chantier Rénovation SDB</span><span>72 %</span></div>
+        <div class="row" style="--d:3"><span>Reste à encaisser</span><b data-count="4860">4 860 €</b></div>
+        <div class="bar-l"><span>Chantier Rénovation SDB</span><span>72 %</span></div>
         <div class="bar"><i></i></div>
       </div>
     </div>
   </div>
 </header>
 
-<div class="metiers" aria-label="Pour tous les métiers du bâtiment">
-  <div class="track"><span>Plombiers</span><span>Électriciens</span><span>Maçons</span><span>Peintres</span><span>Plaquistes</span><span>Menuisiers</span><span>Carreleurs</span><span>Couvreurs</span><span>Chauffagistes</span><span>Entreprises de rénovation</span><span>Plombiers</span><span>Électriciens</span><span>Maçons</span><span>Peintres</span><span>Plaquistes</span><span>Menuisiers</span><span>Carreleurs</span><span>Couvreurs</span><span>Chauffagistes</span><span>Entreprises de rénovation</span></div>
+<div class="metiers" role="region" aria-label="Pour tous les métiers du bâtiment" title="Toucher pour mettre en pause">
+  <div class="track"><div class="set" style="display:flex"><span>Plombiers</span><span>Électriciens</span><span>Maçons</span><span>Peintres</span><span>Plaquistes</span><span>Menuisiers</span><span>Carreleurs</span><span>Couvreurs</span><span>Chauffagistes</span><span>Entreprises de rénovation</span></div><div class="set" style="display:flex" aria-hidden="true"><span>Plombiers</span><span>Électriciens</span><span>Maçons</span><span>Peintres</span><span>Plaquistes</span><span>Menuisiers</span><span>Carreleurs</span><span>Couvreurs</span><span>Chauffagistes</span><span>Entreprises de rénovation</span></div></div>
 </div>
 
-<main>
+<main id="contenu">
 <section id="fonctions">
   <div class="wrap">
-    <h2 class="t" data-r>Tout ce qu'il faut pour gérer vos chantiers</h2>
-    <p class="lead" data-r style="--d:1">Chantio remplace les tableurs, les carnets et les relances oubliées. Vous saisissez une fois, Chantio s'occupe du reste.</p>
+    <h2 class="t" data-r>Tout ce qu’il faut pour gérer vos chantiers</h2>
+    <p class="lead" data-r style="--d:1">Chantio remplace les tableurs, les carnets et les relances oubliées. Vous saisissez une fois, Chantio s’occupe du reste.</p>
     <div class="grid">
-      <div class="feat" data-r style="--d:0"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><h3>Devis en quelques minutes</h3><p>Lignes, unités, TVA à 5,5 %, 10 % ou 20 % : vos devis sont propres et prêts à envoyer, puis transformés en facture d'un clic.</p></div>
+      <div class="feat" data-r style="--d:0"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><h3>Devis en quelques minutes</h3><p>Lignes, unités, TVA à 5,5 %, 10 % ou 20 % : vos devis sont propres et prêts à envoyer, puis transformés en facture d’un clic.</p></div>
       <div class="feat" data-r style="--d:1"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg></div><h3>Factures électroniques</h3><p>Préparez la réforme : export au format Factur-X (CII), nouvelles mentions obligatoires et suivi des statuts (déposée, rejetée, encaissée).</p></div>
-      <div class="feat" data-r style="--d:2"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg></div><h3>Suivi des chantiers</h3><p>Avancement, montants, documents : chaque chantier a sa fiche, et vous voyez d'un coup d'œil ce qui reste à faire et à encaisser.</p></div>
+      <div class="feat" data-r style="--d:2"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg></div><h3>Suivi des chantiers</h3><p>Avancement, montants, documents : chaque chantier a sa fiche, et vous voyez d’un coup d’œil ce qui reste à faire et à encaisser.</p></div>
       <div class="feat" data-r style="--d:0"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg></div><h3>Clients et relances</h3><p>Votre carnet de clients et des e-mails de relance préparés pour les factures en retard. Fini les impayés oubliés.</p></div>
       <div class="feat" data-r style="--d:1"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h3"/></svg></div><h3>Planning de la semaine</h3><p>Visites, interventions et rendez-vous sur un planning clair, partagé avec votre équipe.</p></div>
       <div class="feat" data-r style="--d:2"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 0 1 16 0v3H4zM12 7V3M8.5 8 7 4.5M15.5 8 17 4.5"/></svg></div><h3>Travail en équipe</h3><p>Invitez vos collègues : tout le monde voit les mêmes chantiers, devis et factures, sauvegardés en ligne et à jour en quelques secondes.</p></div>
@@ -365,8 +375,8 @@ footer .wrap{align-items:flex-end}
       <h2>Chaque chantier, <em>pièce par pièce</em></h2>
       <div class="mx-caps">
         <div class="mx-cap on"><b>Tout commence par un devis</b><p>Chaque poste, chaque matériau, chaque taux de TVA : vous chiffrez le chantier proprement, en quelques minutes.</p></div>
-        <div class="mx-cap"><b>Chaque pièce à sa place</b><p>Chantio range tout par chantier : documents, montants, planning et avancement. Vous voyez d'un coup d'œil ce qui reste à faire.</p></div>
-        <div class="mx-cap"><b>Et tout s'assemble</b><p>Le chantier terminé, la facture part en un clic et Chantio vous aide à relancer jusqu'au paiement.</p></div>
+        <div class="mx-cap"><b>Chaque pièce à sa place</b><p>Chantio range tout par chantier : documents, montants, planning et avancement. Vous voyez d’un coup d’œil ce qui reste à faire.</p></div>
+        <div class="mx-cap"><b>Et tout s’assemble</b><p>Le chantier terminé, la facture part en un clic et Chantio vous aide à relancer jusqu’au paiement.</p></div>
       </div>
       <div class="mx-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
       <p class="mx-hint">Faites défiler pour décomposer la maison</p>
@@ -378,12 +388,12 @@ footer .wrap{align-items:flex-end}
 <section class="alt" id="etapes">
   <div class="wrap">
     <h2 class="t" data-r>Prêt en 3 étapes</h2>
-    <p class="lead" data-r style="--d:1">Pas d'installation, pas de formation : vous commencez depuis votre téléphone ou votre ordinateur.</p>
+    <p class="lead" data-r style="--d:1">Pas d’installation, pas de formation : vous commencez depuis votre téléphone ou votre ordinateur.</p>
     <div class="steps">
       <div class="rail" aria-hidden="true"><i></i></div>
       <div class="step" data-r style="--d:0"><div class="n">1</div><h3>Créez votre compte</h3><p>Avec votre e-mail ou votre compte Google, Apple ou Microsoft, puis renseignez votre entreprise.</p></div>
       <div class="step" data-r style="--d:2"><div class="n">2</div><h3>Faites votre premier devis</h3><p>Ajoutez le client, les lignes et la TVA : le devis est prêt à envoyer en quelques minutes.</p></div>
-      <div class="step" data-r style="--d:4"><div class="n">3</div><h3>Facturez et encaissez</h3><p>Le devis signé devient une facture d'un clic, et Chantio vous aide à relancer les retards.</p></div>
+      <div class="step" data-r style="--d:4"><div class="n">3</div><h3>Facturez et encaissez</h3><p>Le devis signé devient une facture d’un clic, et Chantio vous aide à relancer les retards.</p></div>
     </div>
   </div>
 </section>
@@ -391,11 +401,11 @@ footer .wrap{align-items:flex-end}
 <section id="tarifs">
   <div class="wrap">
     <h2 class="t" data-r>Des tarifs simples</h2>
-    <p class="lead" data-r style="--d:1"><b>Essai gratuit de 2 jours</b> : 0 € aujourd'hui, résiliable à tout moment. Sans engagement ; en formule annuelle, deux mois sont offerts. TVA non applicable, art. 293 B du CGI.</p>
+    <p class="lead" data-r style="--d:1"><b>Essai gratuit de 2 jours</b> : 0 € aujourd’hui, résiliable à tout moment. Sans engagement ; en formule annuelle, deux mois sont offerts. TVA non applicable, art. 293 B du CGI.</p>
     <div class="plans">
-      <div class="plan" data-r style="--d:0"><h3>Solo</h3><div class="price"><span data-count="19">19</span> € <small>/ mois</small></div><p>Pour l'artisan qui travaille seul.</p><ul><li>1 utilisateur</li><li>Devis et factures illimités</li><li>Relances e-mail préparées</li></ul></div>
-      <div class="plan best" data-r style="--d:1"><span class="badge">Recommandé</span><h3>Équipe</h3><div class="price"><span data-count="49">49</span> € <small>/ mois</small></div><p>Pour une petite équipe.</p><ul><li>Jusqu'à 5 comptes</li><li>Données et planning partagés</li><li>Tout de l'offre Solo</li></ul></div>
-      <div class="plan" data-r style="--d:2"><h3>Entreprise</h3><div class="price"><span data-count="99">99</span> € <small>/ mois</small></div><p>Pour les entreprises structurées.</p><ul><li>Comptes illimités</li><li>Export comptable (bientôt)</li><li>Tout de l'offre Équipe</li></ul></div>
+      <div class="plan" data-r style="--d:0"><h3>Solo</h3><div class="price"><span data-count="19">19</span> € <small>/ mois</small></div><p>Pour l’artisan qui travaille seul.</p><ul><li>1 utilisateur</li><li>Devis et factures illimités</li><li>Relances e-mail préparées</li></ul></div>
+      <div class="plan best" data-r style="--d:1"><span class="badge">Recommandé</span><h3>Équipe</h3><div class="price"><span data-count="49">49</span> € <small>/ mois</small></div><p>Pour une petite équipe.</p><ul><li>Jusqu’à 5 comptes</li><li>Données et planning partagés</li><li>Tout de l’offre Solo</li></ul></div>
+      <div class="plan" data-r style="--d:2"><h3>Entreprise</h3><div class="price"><span data-count="99">99</span> € <small>/ mois</small></div><p>Pour les entreprises structurées.</p><ul><li>Comptes illimités</li><li>Export comptable (bientôt)</li><li>Tout de l’offre Équipe</li></ul></div>
     </div>
   </div>
 </section>
@@ -403,11 +413,11 @@ footer .wrap{align-items:flex-end}
 <section class="faq alt">
   <div class="wrap">
     <h2 class="t" data-r>Questions fréquentes</h2>
-    <details data-r><summary>À qui s'adresse Chantio ?</summary><p>Aux artisans et petites entreprises du bâtiment : plombiers, électriciens, maçons, peintres, plaquistes, menuisiers, entreprises de rénovation.</p></details>
-    <details data-r style="--d:1"><summary>Chantio est-il prêt pour la facture électronique ?</summary><p>Oui. Chantio prépare vos factures au format Factur-X (CII), avec les nouvelles mentions (SIREN du client, adresse de livraison, catégorie d'opération) et les statuts de cycle de vie des factures.</p></details>
-    <details data-r style="--d:2"><summary>Est-ce que ça marche sur téléphone ?</summary><p>Oui. Chantio s'utilise dans le navigateur, sur ordinateur, tablette et téléphone, sans installation.</p></details>
+    <details data-r><summary>À qui s’adresse Chantio ?</summary><p>Aux artisans et petites entreprises du bâtiment : plombiers, électriciens, maçons, peintres, plaquistes, menuisiers, entreprises de rénovation.</p></details>
+    <details data-r style="--d:1"><summary>Chantio est-il prêt pour la facture électronique ?</summary><p>Oui. Chantio prépare vos factures au format Factur-X (CII), avec les nouvelles mentions (SIREN du client, adresse de livraison, catégorie d’opération) et les statuts de cycle de vie des factures.</p></details>
+    <details data-r style="--d:2"><summary>Est-ce que ça marche sur téléphone ?</summary><p>Oui. Chantio s’utilise dans le navigateur, sur ordinateur, tablette et téléphone, sans installation.</p></details>
     <details data-r style="--d:3"><summary>Mes données sont-elles sauvegardées ?</summary><p>Oui. Vos clients, chantiers, devis et factures sont sauvegardés en ligne et liés à votre compte : vous les retrouvez sur tous vos appareils, même si vous changez de téléphone.</p></details>
-    <details data-r style="--d:4"><summary>Comment fonctionne l'essai gratuit ?</summary><p>Vous choisissez une formule et enregistrez votre carte : rien n'est prélevé pendant 2 jours. Vous pouvez résilier à tout moment pendant l'essai sans rien payer. Sinon, l'abonnement démarre automatiquement à la fin des 2 jours.</p></details>
+    <details data-r style="--d:4"><summary>Comment fonctionne l’essai gratuit ?</summary><p>Vous choisissez une formule et enregistrez votre carte : rien n’est prélevé pendant 2 jours. Vous pouvez résilier à tout moment pendant l’essai sans rien payer. Sinon, l’abonnement démarre automatiquement à la fin des 2 jours.</p></details>
     <details data-r style="--d:5"><summary>Comment payer mon abonnement ?</summary><p>Par carte bancaire, Apple Pay ou Google Pay, sur une page de paiement sécurisée. Chantio ne voit jamais vos numéros de carte.</p></details>
   </div>
 </section>
@@ -415,14 +425,14 @@ footer .wrap{align-items:flex-end}
 <section class="final">
   <div class="wrap">
     <h2 data-r>Moins de paperasse, plus de chantiers.</h2>
-    <p data-r style="--d:1">Essayez Chantio gratuitement pendant 2 jours : 0 € aujourd'hui, résiliable à tout moment.</p>
+    <p data-r style="--d:1">Essayez Chantio gratuitement pendant 2 jours : 0 € aujourd’hui, résiliable à tout moment.</p>
     <div class="cta" data-r="zoom" style="--d:2"><a class="btn pri" href="/app#compte/inscription">Essayer Chantio</a><a class="btn ghost" href="#tarifs">Voir les tarifs</a></div>
   </div>
 </section>
 </main>
 
 <footer>
-  <div class="wrap"><span><a class="brand" href="/" aria-label="Chantio, accueil"></a>© 2026 Chantio — gestion de chantier pour artisans du BTP</span><span><a href="/mentions-legales">Mentions légales</a> · <a href="/cgv">CGV</a> · <a href="/confidentialite">Confidentialité</a> · <a href="mailto:contact@chantio.xyz">contact@chantio.xyz</a> · <a href="/app">Ouvrir l'application</a></span></div>
+  <div class="wrap"><span><a class="brand" href="/" aria-label="Chantio, accueil"></a>© 2026 Chantio — gestion de chantier pour artisans du BTP</span><span><a href="/mentions-legales">Mentions légales</a> · <a href="/cgv">CGV</a> · <a href="/confidentialite">Confidentialité</a> · <a href="mailto:contact@chantio.xyz">contact@chantio.xyz</a> · <a href="/app">Ouvrir l’application</a></span></div>
 </footer>
 
 <script>
@@ -439,7 +449,7 @@ footer .wrap{align-items:flex-end}
   // Chiffres qui défilent
   function count(el){var to=+el.dataset.count,euro=/€/.test(el.textContent),t0=null,dur=1400;
     if(reduce)return;
-    function step(t){t0=t0||t;var k=Math.min(1,(t-t0)/dur),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=v.toLocaleString('fr-FR')+(euro?' €':'');if(k<1)requestAnimationFrame(step)}
+    function step(t){t0=t0||t;var k=Math.min(1,(t-t0)/dur),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=v.toLocaleString('fr-FR')+(euro?'\u00a0€':'');if(k<1)requestAnimationFrame(step)}
     requestAnimationFrame(step)}
 
   // Apparitions au défilement
@@ -458,6 +468,7 @@ footer .wrap{align-items:flex-end}
     if(!reduce&&y<innerHeight)cw.style.transform='translateY('+(y*-.08).toFixed(1)+'px)'}
   addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 
+  var met=document.querySelector('.metiers');met.addEventListener('click',function(){met.classList.toggle('pause')});
   if(reduce)return;
   // Carte qui flotte et s'incline avec la souris
   var mx=0,my=0,t0=performance.now();
