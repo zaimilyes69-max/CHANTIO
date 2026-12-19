@@ -17,6 +17,7 @@ Site en ligne : https://chantio.xyz (l’adresse chantio-ivory.vercel.app rediri
 | `og-image.png` | Image affichée quand on partage le lien (WhatsApp, Facebook, LinkedIn) |
 | `assets/app-7.js` | L'application (compilée) |
 | `assets/theme.css` | Design (couleurs, mobile, barre du bas) |
+| `assets/theme-mode.js` + `assets/dark.css` | **Mode clair / sombre** : bouton lune / soleil dans la barre du haut (accueil, appli, pages légales). Sans choix, suit le réglage du téléphone ou de l'ordinateur ; le choix est gardé dans le navigateur (`chantio-theme`). Les couleurs sombres de l'appli sont dans `dark.css`, celles de l'accueil et des pages légales dans leur propre `<style>`. L'aperçu des devis et factures reste blanc (c'est la feuille imprimée) |
 | `assets/motion.css`, `assets/motion.js` | Animations |
 | `assets/holo.js` | Maison holographique de l'écran d'accueil |
 | `assets/billing.js` | Onglet Abonnement (formules, moyens de paiement) |
