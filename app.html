@@ -12,13 +12,15 @@
 <meta property="og:url" content="https://chantio.xyz/app">
 <meta name="google-site-verification" content="ZRiRhmZ2J2Rvsr79VfezQAhXMvZoBI5JSApETH55CKQ" />
 <meta name="google-site-verification" content="qHpheUl5-GUQMSPdSFUTfkO8iDp60QtVlGHWJb63Uqs" />
-<meta name="theme-color" content="#0b1730">
+<meta name="theme-color" content="#0b1730" data-dark="#070d1a">
+<script>(function(){var t;try{t=localStorage.getItem("chantio-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/index-LIAoN0vA.css">
 <link rel="stylesheet" href="/assets/theme.css">
 <link rel="stylesheet" href="/assets/motion.css">
+<link rel="stylesheet" href="/assets/dark.css">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}</style>
 <!-- Statistiques de visite et de performance Vercel (sans cookies) -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};</script>
@@ -41,5 +43,6 @@
 <script type="module" src="/assets/access.js?v=9"></script>
 <script type="module" src="/assets/admin.js?v=6"></script>
 <script type="module" src="/assets/team.js?v=2"></script>
+<script defer src="/assets/theme-mode.js" data-theme-inject></script>
 </body>
 </html>

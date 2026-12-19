@@ -1,0 +1,129 @@
+/* Chantio — application en mode sombre
+   Actif quand <html data-theme="dark"> (voir assets/theme-mode.js). Chargé après theme.css.
+   Principe : on change d'abord les couleurs de base (variables), puis on corrige les endroits où le blanc est écrit en dur.
+   L'aperçu des devis et factures (.paper) reste blanc : c'est la feuille qui sera imprimée ou envoyée. */
+
+/* ---------- Bouton clair / sombre dans la barre du haut (visible dans les deux modes) ---------- */
+.top .theme-btn{flex:none;align-self:center;display:grid;place-items:center;width:38px;height:38px;padding:0;margin-left:10px;border:1px solid #ffffff1f;border-radius:10px;background:#ffffff12;color:#ffffffd9;cursor:pointer;transition:background-color .15s ease,color .15s ease}
+.top .theme-btn:hover{background:#ffffff24;color:#fff}
+.top .theme-btn:active{transform:scale(.94)}
+.top .theme-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.theme-btn svg{display:block}
+.theme-btn .i-sun,[data-theme=dark] .theme-btn .i-moon{display:none}
+[data-theme=dark] .theme-btn .i-sun{display:block}
+@media (761px<=width<=1180px){.top .theme-btn{order:1;margin-left:auto}.top .tabs{order:2}}
+@media (width<=760px){.top .theme-btn{width:36px;height:36px;margin-left:4px}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
+
+/* ---------- Couleurs de base ---------- */
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --panel:#0b1220; --sheet:#131d30; --sheet-2:#0f1828;
+  --ink:#e8edf5; --ink-2:#bcc6d6; --mute:#8e9bb0;
+  --line:#223049; --line-2:#2d3d5a; --line-strong:#2d3d5a;
+  --blue:#7ea4ff; --blue-ink:#a5c0ff; --blue-wash:#18264a;
+  --navy:#070d1a; --navy-2:#0f1f40;
+  --red:#ff7a6e; --red-wash:#341614; --amber:#f3b650; --amber-wash:#2b2112; --green:#5fd39b; --green-wash:#10291f;
+  --sh-1:0 1px 2px #0005,0 2px 8px #0004;
+  --sh-2:0 1px 2px #0006,0 8px 24px #0005;
+  --sh-pop:0 24px 60px #000a,0 4px 12px #0007;
+  --shadow-pop:var(--sh-pop);
+  /* boutons pleins : un bleu plus soutenu que celui du texte, pour garder le blanc lisible */
+  --fill-blue:#2f62e6; --fill-blue-h:#3d6ff0; --fill-red:#d92d20;
+}
+:root[data-theme=dark] body{background:var(--panel) radial-gradient(1100px 420px at 50% -160px,#2f62e626,transparent 70%) no-repeat;color:var(--ink)}
+:root[data-theme=dark] ::selection{background:#7ea4ff40;color:var(--ink)}
+:root[data-theme=dark] .top{box-shadow:0 1px 0 #ffffff0f inset,0 1px 0 var(--line),0 8px 24px #0006}
+
+/* Onglet actif : pastille claire sur la barre marine (texte foncé écrit en dur) */
+:root[data-theme=dark] .tabs a[aria-current=page]{background:#e8edf5;color:#0e1726}
+@media (width<=760px){
+  :root[data-theme=dark] .tabs{background:#070d1af2;border-top-color:var(--line)}
+  :root[data-theme=dark] .tabs a[aria-current=page]{background:none;color:#fff}
+}
+
+/* ---------- Surfaces blanches → feuilles sombres ---------- */
+:root[data-theme=dark] :is(.box,.dialog,.banner,.msg,.sugg button,.composer,.assistant>header,.bill-plan,.bill-chip,.bill-sum,.bill-opt,.bill-off,.bill-iban,.einv-cal li,.einv-check,.team span,.week){background:var(--sheet)}
+:root[data-theme=dark] .box.quiet{background:#131d30b3}
+:root[data-theme=dark] .sugg button:hover{background:var(--sheet-2)}
+:root[data-theme=dark] :is(.seg button[aria-pressed=true],.auth-tabs .on){background:#25334f;color:var(--ink);box-shadow:0 1px 2px #0006}
+:root[data-theme=dark] .einv-steps i,:root[data-theme=dark] .einv-steps li.now i{background:var(--sheet)}
+:root[data-theme=dark] .einv-steps li.done i{background:var(--fill-blue);border-color:var(--fill-blue)}
+:root[data-theme=dark] .bill-chip.off{background:transparent}
+
+/* Boutons */
+:root[data-theme=dark] .btn{background:var(--sheet);border-color:var(--line-2);color:var(--ink-2);box-shadow:0 1px 2px #0005}
+:root[data-theme=dark] .btn:hover{background:#1a263d;border-color:#3a4c6c}
+:root[data-theme=dark] .btn.pri{background:linear-gradient(180deg,#3a6cf0,var(--fill-blue));border-color:var(--fill-blue);color:#fff}
+:root[data-theme=dark] .btn.pri:hover{background:linear-gradient(180deg,#4677f5,var(--fill-blue-h));border-color:var(--fill-blue-h)}
+:root[data-theme=dark] .btn.danger{color:var(--red);border-color:#5a2420}
+:root[data-theme=dark] .btn.danger.pri{background:linear-gradient(180deg,#e5483c,var(--fill-red));border-color:var(--fill-red);color:#fff}
+:root[data-theme=dark] .btn.ghost{background:transparent;border-color:transparent;box-shadow:none;color:var(--blue)}
+:root[data-theme=dark] .btn.ghost:hover{background:var(--blue-wash)}
+:root[data-theme=dark] .btn.ink,:root[data-theme=dark] .banner .btn,:root[data-theme=dark] .page-head .btn:not(.pri){color:var(--ink)}
+:root[data-theme=dark] .figures>.box.alert .btn{background:#fff;color:#b42318;border-color:#fff}
+:root[data-theme=dark] .bill-badge,:root[data-theme=dark] .day.today>h3{background:var(--fill-blue);color:#fff}
+:root[data-theme=dark] .msg.user{background:linear-gradient(180deg,#3a6cf0,var(--fill-blue));color:#fff}
+:root[data-theme=dark] .fab{background:linear-gradient(160deg,#3a6cf0,#0f1f40);box-shadow:0 10px 24px -6px #0009}
+
+/* Filtres et étiquettes */
+:root[data-theme=dark] .chip{background:var(--sheet);border-color:var(--line-2);color:var(--ink-2);box-shadow:none}
+:root[data-theme=dark] .chip:hover{border-color:#3a4c6c}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:#e8edf5;border-color:#e8edf5;color:#0e1726}
+:root[data-theme=dark] :is(.tag.mute,.tag.custom){background:#1c2840}
+:root[data-theme=dark] .tag.wait{box-shadow:inset 0 0 0 1px #5a4316}
+:root[data-theme=dark] .tag.ok{box-shadow:inset 0 0 0 1px #1d5a3d}
+:root[data-theme=dark] .tag.bad{box-shadow:inset 0 0 0 1px #5a2420}
+:root[data-theme=dark] .meter{background:#1c2840}
+:root[data-theme=dark] .box.alert{border-color:#5a2420}
+
+/* Formulaires */
+:root[data-theme=dark] :is(input,select,textarea){background-color:#0f1828;color:var(--ink);border-color:var(--line-2);box-shadow:none}
+:root[data-theme=dark] :is(input,select,textarea):hover{border-color:#3a4c6c}
+:root[data-theme=dark] :is(input,select,textarea):focus{border-color:var(--blue);box-shadow:0 0 0 4px #7ea4ff2e}
+:root[data-theme=dark] input[type=search]{background:#0f1828 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%238e9bb0' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") 14px 50% no-repeat}
+:root[data-theme=dark] ::placeholder{color:#6b7a92}
+:root[data-theme=dark] .totals .big{border-top-color:var(--ink)}
+
+/* Fenêtres, planning, réglages */
+:root[data-theme=dark] .overlay{background:#000a}
+:root[data-theme=dark] .dialog-body{background:var(--sheet-2)}
+:root[data-theme=dark] .visit{border-color:#2c4280;background:var(--blue-wash)}
+:root[data-theme=dark] .visit:hover{background:#1f3160}
+:root[data-theme=dark] .visit.rel{border-color:#7a5a1c;background:var(--amber-wash)}
+:root[data-theme=dark] .plan[data-on=true]{box-shadow:0 0 0 3px #7ea4ff2e}
+:root[data-theme=dark] .bill-plan.best{box-shadow:0 0 0 3px #7ea4ff26,0 10px 26px -10px #0009}
+:root[data-theme=dark] .einv-cal li.done{border-color:#1d5a3d}
+:root[data-theme=dark] .einv-cal li.next{border-color:#2c4280}
+:root[data-theme=dark] .einv-stats .warn{border-color:#5a4316}
+:root[data-theme=dark] .einv-xml{background:#070d1a;border:1px solid var(--line)}
+
+/* La feuille du document reste blanche, comme sur papier */
+:root[data-theme=dark] .paper{color-scheme:light;box-shadow:0 1px 2px #0008,0 20px 50px -12px #000c}
+
+/* ---------- Écrans ajoutés par les modules (accès, gestion, équipe) ---------- */
+:root[data-theme=dark] #chantio-lock .lk{background:var(--sheet)}
+:root[data-theme=dark] #chantio-lock .lk-btns a{background:var(--sheet-2)}
+:root[data-theme=dark] #chantio-lock .lk-btns a.pri{background:var(--fill-blue);border-color:var(--fill-blue);color:#fff}
+:root[data-theme=dark] :is(.chantio-sub.warn,#chantio-team .tm-note.warn){background:var(--amber-wash);color:#f6cf8a}
+:root[data-theme=dark] #chantio-team .tm-pill.off{background:var(--red-wash);color:var(--red)}
+:root[data-theme=dark] #chantio-team .tm-form input{background:#0f1828;color:var(--ink)}
+:root[data-theme=dark] #chantio-team .tm-err{color:var(--red)}
+
+:root[data-theme=dark] #chantio-admin :is(.ad-stat,.ad-card,.ad-row,.ad-modal>div){background:var(--sheet);box-shadow:0 2px 8px #0005}
+:root[data-theme=dark] #chantio-admin .ad-row:hover{background:#1a263d}
+:root[data-theme=dark] #chantio-admin :is(input,select,button){background:var(--sheet-2);color:var(--ink);border-color:var(--line-2)}
+:root[data-theme=dark] #chantio-admin button.pri{background:var(--fill-blue);border-color:var(--fill-blue);color:#fff}
+:root[data-theme=dark] #chantio-admin button.danger{color:var(--red);border-color:#5a2420}
+:root[data-theme=dark] #chantio-admin button.danger.fill{background:var(--fill-red);border-color:var(--fill-red);color:#fff}
+:root[data-theme=dark] #chantio-admin .ad-back{background:none}
+:root[data-theme=dark] #chantio-admin .ad-chips button[aria-pressed=true]{background:#e8edf5;border-color:#e8edf5;color:#0e1726}
+:root[data-theme=dark] #chantio-admin :is(.pill,.pill.off){background:#1c2840;color:var(--ink-2)}
+:root[data-theme=dark] #chantio-admin .pill.owner{background:#e8edf5;color:#0e1726}
+:root[data-theme=dark] #chantio-admin :is(.pill.admin,.pill.trial){background:var(--blue-wash);color:var(--blue-ink)}
+:root[data-theme=dark] #chantio-admin .pill.ok{background:var(--green-wash);color:var(--green)}
+:root[data-theme=dark] #chantio-admin .pill.warn{background:var(--amber-wash);color:var(--amber)}
+:root[data-theme=dark] #chantio-admin .pill.ban{background:var(--red-wash);color:var(--red)}
+:root[data-theme=dark] #chantio-admin :is(.ad-msg.err){color:var(--red)}
+:root[data-theme=dark] #chantio-admin dd code{background:#1c2840}
+:root[data-theme=dark] #chantio-admin .ad-modal{background:#000a}
