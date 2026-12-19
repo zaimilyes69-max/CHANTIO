@@ -16,7 +16,13 @@
 <meta name="google-site-verification" content="qHpheUl5-GUQMSPdSFUTfkO8iDp60QtVlGHWJb63Uqs" />
 <meta name="theme-color" content="#ffffff" data-dark="#0b1220">
 <link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chantio">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script defer src="/assets/pwa.js"></script>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Chantio">
@@ -405,6 +411,8 @@ footer{border-top:1px solid var(--line);padding-block:2rem calc(2rem + env(safe-
   .btn:active{transform:none}
   .faq details::details-content,.faq summary::after{transition:none}
 }
+/* Appli installée (écran d'accueil) en mode clair : bande marine sous l'heure et la batterie, qui s'affichent en blanc */
+@media (display-mode:standalone){:root:not([data-theme=dark]) .nav{box-shadow:inset 0 env(safe-area-inset-top) 0 #0b1730,0 1px 0 var(--line)}}
 @media (prefers-reduced-transparency:reduce){.nav{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 1px 0 var(--line)}}
 @media (prefers-contrast:more){
   :root{--line:#9aa6b6;--mute:#3d4757;--ink-2:#1f2937}

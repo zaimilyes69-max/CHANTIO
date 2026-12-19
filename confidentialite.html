@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Confidentialité — Chantio</title>
 <meta name="description" content="Politique de confidentialité de Chantio : données collectées, prestataires, cookies et droits RGPD.">
 <link rel="canonical" href="https://chantio.xyz/confidentialite">
@@ -10,6 +10,13 @@
 <script>(function(){var t;try{t=localStorage.getItem("chantio-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script>
 <script defer src="/assets/theme-mode.js"></script>
 <link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chantio">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script defer src="/assets/pwa.js"></script>
 <style>
 @font-face{font-family:Archivo;src:url(/fonts/archivo-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--navy:#0b1730;--blue:#1f4fd1;--ink:#0e1726;--ink2:#334155;--mute:#64748b;--line:#e2e8f0;--bg:#f4f6fb;--sheet:#fff;color-scheme:light}
@@ -22,7 +29,7 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
 a{color:var(--blue)}
-header{background:var(--navy);color:#fff}
+header{background:var(--navy);color:#fff;padding-top:env(safe-area-inset-top,0px)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
 header a{color:#fff;text-decoration:none;font-weight:700}
 header .brand{font-size:20px;letter-spacing:.04em}
